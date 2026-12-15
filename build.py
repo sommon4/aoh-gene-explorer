@@ -131,3 +131,50 @@ except Exception as error:
     history={}
 print('Alias index',len(catalog),'genes,',len(history),'historical IDs')
 Path('public/aliases.js').write_text(line('geneCatalog',catalog)+'\n'+line('idHistory',history)+'\n'+line('aliasDate',str(datetime.date.today())))
+
+# Positive phenotype annotations only. Preserve direct links and ancestry separately.
+parents={}
+synonyms={}
+for block in Path('terms').read_text().split('[Term]'):
+    code=re.search(r'^id: (HP:\d+)',block,re.M)
+    if not code or 'is_obsolete: true' in block: continue
+    parents[code[1]]=re.findall(r'^is_a: (HP:\d+)',block,re.M)
+    synonyms[code[1]]=re.findall(r'^synonym: "([^"]+)" EXACT',block,re.M)
+clinical=collections.defaultdict(set)
+for l in open('annotations'):
+    f=l.rstrip('\n').split('\t')
+    if l.startswith('OMIM:') and f[10]=='P' and not f[2].strip() and f[3] in parents:
+        clinical[f[0][5:]].add(f[3])
+used=set()
+todo=[x for v in clinical.values() for x in v]
+while todo:
+    term=todo.pop()
+    if term in used: continue
+    used.add(term)
+    todo.extend(parents.get(term,[]))
+features={k:[terms[k],parents.get(k,[]),synonyms.get(k,[])] for k in sorted(used) if k in terms}
+if 'HP:0001263' not in features or len(clinical)<5000: raise ValueError('Missing phenotype data')
+print('CMA phenotype index',version,len(features),len(clinical))
+Path('public/clinical.json').write_text(json.dumps([features,{k:sorted(v) for k,v in clinical.items()},version],separators=(',',':')))
+
+regions={}
+for build in ('37','38'):
+    get(f'https://ftp.clinicalgenome.org/ClinGen_region_curation_list_GRCh{build}.tsv','regions.tsv')
+    rows=Path('regions.tsv').read_text(encoding='utf-8-sig',errors='replace').splitlines()
+    header=next(i for i,l in enumerate(rows) if 'haploinsufficiency score' in l.lower() and 'triplosensitivity score' in l.lower())
+    cols=[x.strip().lower() for x in rows[header].split('\t')]
+    print('ClinGen',build,cols[:5])
+    curated=[]
+    for l in rows[header+1:]:
+        f=l.split('\t')
+        if len(f)<len(cols)-3:continue
+        record=dict(zip(cols,f))
+        loc=record.get('genomic location',f[2]).replace(',','').strip()
+        m=re.fullmatch(r'(?:chr)?([0-9XY]+):(\d+)-(\d+)',loc,re.I)
+        if not m:continue
+        curated.append([f[0],f[1],m[1].upper(),int(m[2]),int(m[3]),record['haploinsufficiency score'],record['triplosensitivity score'],record.get('date last evaluated','')])
+    print('Mapped ClinGen regions',len(curated))
+    if len(curated)<100:raise ValueError('Incomplete ClinGen region coordinates')
+    regions[build]=curated
+with open('public/reference.js','a') as stream:
+    stream.write('\n'+line('dosageRegions',regions)+'\n'+line('dosageDate',str(datetime.date.today())))

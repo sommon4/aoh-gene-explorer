@@ -3,9 +3,10 @@
 *{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:#152e44;font:15px/1.55 system-ui,sans-serif}header{background:#102e45;color:white}main,nav{width:min(1150px,92%);margin:auto}nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{height:68px;font-size:18px;font-weight:650}nav svg{width:34px}nav small{color:#a1dfd9;margin-left:auto;font-weight:500}h1{font-size:clamp(28px,4vw,38px);letter-spacing:-1.3px;margin:34px 0 0}p{margin:4px 0 20px;color:#52697d}section{background:white;padding:24px;border:1px solid #dbe4ec;border-radius:16px;margin:18px 0;box-shadow:0 4px 14px #10304a06}.entry{display:grid;grid-template-columns:2fr 1fr;gap:25px}button,input,select,textarea{border:1px solid #cbd8e1;border-radius:8px;font:inherit;padding:9px 13px;background:white;color:inherit;max-width:100%}button,summary,select{cursor:pointer}button{font-weight:600;font-size:14px}button:hover{background:#eff8f7;border-color:#13857d}button:disabled{opacity:.5;cursor:default}.primary,.primary:hover{background:#00776f;color:white;border-color:#00776f}.primary:hover{background:#00625c}textarea{background:#f8fafc;resize:vertical;width:100%;margin:9px 0 0;font:15px/1.7 ui-monospace,monospace;height:165px}label,summary{font-weight:650}small,details,#msg{font-size:13px;color:#52697d}.side>*{display:block;width:100%;margin-bottom:9px}.side button{margin:18px 0 0;padding:12px}.push{margin-left:auto}.plain{border:0;color:#00776f;padding:4px}h2{margin:0;font-size:21px}#filters{margin:18px 0}#filters button[aria-pressed=true]{background:#153850;color:white;border-color:#153850}#filters span{font-weight:400;margin-left:7px;opacity:.85}a{color:#006e74;text-underline-offset:3px}.scroll{overflow:auto;margin:17px 0}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}td,th{padding:13px 10px;border-bottom:1px solid #e1e9ee}th{background:#f3f7fa;font-size:12px;color:#486079}td:first-child{font-weight:700}td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}mark{background:#d7f5ed;color:#006559;padding:3px 6px;border-radius:5px;font-size:12px}#empty{text-align:center;padding:24px 0;color:#607689}details{margin:22px 0 50px}details p{max-width:850px;margin:12px 0}#err{color:#ab3025}input{min-width:0}#map{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:12px}.track{background:#e1e9f1;border-radius:6px;height:8px;position:relative}.track i{background:#008a80;border-radius:6px;position:absolute;height:100%;min-width:2px} @media(max-width:720px){.entry{grid-template-columns:1fr;gap:12px}section{padding:16px}nav small{display:none}.row{gap:8px}.push{margin-left:0}button,select{font-size:13px}}
 .disease{min-width:225px;line-height:1.45}.disease+.disease{border-top:1px solid #e2eaef;margin-top:7px;padding-top:7px}.disease a{white-space:nowrap;font-size:13px}#q{width:285px}td{vertical-align:top}#msg{margin-top:5px}#filters span{font-variant-numeric:tabular-nums;background:#edf3f7;padding:1px 7px;border-radius:6px}#filters small{display:block;margin-top:7px}
 :is(#filters,#modes,#aliasFilters,#aliasModes){margin:16px 0 10px;border:1px solid #dbe4ec;border-radius:10px;padding:10px 12px}legend{font-weight:650;font-size:14px}:is(#filters,#modes,#aliasFilters,#aliasModes) label{display:flex;align-items:center;font-size:13px;cursor:pointer;gap:6px}:is(#filters,#modes,#aliasFilters,#aliasModes) input{accent-color:#00776f;width:17px;height:17px;margin:0}:is(#filters,#modes,#aliasFilters,#aliasModes) label:has(:checked){color:#00776f}mark{display:inline-block;margin:2px}sup{color:#98400a}[hidden]{display:none!important}.tools{margin:24px 0 0;border-bottom:1px solid #d3dfe8;gap:0}.tools button{border:0;background:transparent;border-radius:0;border-bottom:3px solid transparent;color:#52697d}.tools button[aria-pressed=true]{border-color:#00776f;color:#00776f}#aliasRows td{white-space:normal;overflow-wrap:anywhere;min-width:105px}#aliasRows td:nth-child(5){min-width:190px}#aliasStats{font-weight:600;color:#00776f;font-size:14px;margin:12px 0 4px}fieldset{min-width:0}
-#aliasModes span{font-weight:500;color:#52697d}#aliasRows td:last-child{min-width:260px}</style>
+#aliasModes span{font-weight:500;color:#52697d}#aliasRows td:last-child{min-width:260px}#feature{flex:1;min-width:min(270px,100%)}#chips:not(:empty),#quick,#cmaTotal{margin-top:16px}#chips button{color:#006859;background:#dff7f2}#suggestions button{display:block;width:100%;text-align:left;border-radius:0}#cmaCounts tr:last-child{background:#e4f5f1;font-weight:650}#cmaCounts td:first-child{min-width:230px}#cmaTotal{color:#006859;font-weight:600}#cmaView input[type=checkbox]{accent-color:#00776f}#cmaView label{font-size:14px}#cmaRegion{max-width:min(100%,340px)}#report{height:115px}
+</style>
 <header><nav><svg viewBox="0 0 36 36" fill="none" stroke="#65ded0" stroke-width="4" stroke-linecap="round"><path d="M6 10v16M14 4v11m0 7v10M22 7v17m0 6v1M30 13v10"/></svg>AOH Gene Explorer<small>●　Coordinates stay in your browser</small></nav></header>
-<main><div class="row tools"><button id=tabAoh aria-pressed=true>AOH regions</button><button id=tabAlias aria-pressed=false>Gene Alias Explorer</button></div><div id=aohView><h1>Find genes in AOH regions</h1><p>Explore regions of absence of heterozygosity and identify genes linked to recessive conditions.</p>
+<main><div class="row tools"><button id=tabAoh aria-pressed=true>AOH regions</button><button id=tabAlias aria-pressed=false>Gene Alias Explorer</button><button id=tabCma aria-pressed=false>CMA Gene Explorer</button></div><div id=aohView><h1>Find genes in AOH regions</h1><p>Explore regions of absence of heterozygosity and identify genes linked to recessive conditions.</p>
 <section><div class="entry"><div><div class=row><label for=regions>Genomic regions</label><button class="plain push" id=example>Load example</button><button class=plain id=clear>Clear</button></div>
 <textarea id=regions spellcheck=false autocomplete=off placeholder="chr7:117,000,000-118,000,000&#10;chr12:102,500,000-103,500,000"></textarea>
 <small>Paste a long report list like 7q31.2(117,000,000_118,000,000), including wrapped lines. Also accepts chr:start-end or three spreadsheet columns.</small></div>
@@ -81,6 +82,32 @@
 <p>HGNC approved symbols take priority, followed by current NCBI symbols. Searches ignore case. Previous symbols come from HGNC. Aliases include HGNC aliases and NCBI synonyms. LOC numbers are checked against NCBI Gene IDs and available ID history. A LOC prefix does not establish that a gene has been renamed.</p>
 <p>When an alternative name matches several genes, each candidate appears in the table. Current and expanded lists omit ambiguous and unresolved inputs. Expanded names can be shared by different genes. Use the full mapping table to review them. Gene symbols and IDs stay in this browser.</p></details>
 </div>
+<div id=cmaView hidden>
+<h1>CMA Gene Explorer</h1>
+<p>Count genes in microarray intervals and find OMIM conditions that match a clinical presentation.</p>
+<section><div class=row><label for=report>CMA result</label><button class="plain push" id=sampleCma>Load example</button><button class=plain id=resetCma>Clear</button></div>
+<textarea id=report spellcheck=false autocomplete=off placeholder="arr[GRCh38] 16p11.2(29,600,000_30,200,000)x1&#10;22q11.21(18,900,000_21,500,000)x3"></textarea>
+<small>Paste one or more intervals with numeric breakpoints. Coordinates are 1-based and inclusive. Remove identifying details before pasting.</small>
+<div class=row style="margin-top:16px"><label for=assembly>Genome build</label><select id=assembly><option value="">Detect from report</option><option value=38>GRCh38 / hg38</option><option value=19>GRCh37 / hg19</option></select>
+<select id=overlap aria-label="Gene overlap"><option>Any overlap</option><option>Fully contained</option></select>
+<button class="primary push" id=analyse>Find genes →</button></div><div id=cmaError role=alert style="color:#a7392a"></div></section>
+<section id=cmaOverview hidden><div class=row><h2>Interval summary</h2><small id=cmaBuild class=push></small></div>
+<div class=scroll><table><thead><tr><th>Interval</th><th>Copy number</th><th>Size</th><th>Genes</th><th>OMIM genes</th><th>With condition</th><th>Filtered</th></tr></thead><tbody id=cmaCounts></tbody></table></div>
+<small>OMIM genes have a gene MIM number. With condition counts genes linked to a phenotype MIM number. Totals count each symbol once.</small></section>
+<section id=dosage hidden><div class=row><h2>ClinGen dosage regions</h2><button id=dosageExport class=push>↓ Region CSV</button></div>
+<p id=dosageInfo></p><div class=scroll><table><thead><tr><th>Interval</th><th>ClinGen region</th><th>HI</th><th>TS</th><th>Overlap (bp)</th><th>Region covered</th><th>CMA covered</th></tr></thead><tbody id=dosageRows></tbody></table></div>
+<small>Review haploinsufficiency (HI) for losses and triplosensitivity (TS) for gains. A score of 3 means sufficient evidence for the curated region. Region covered uses the ClinGen interval as denominator. CMA covered uses the reported interval. Partial overlap alone does not establish pathogenicity. All overlapping regions are shown independently of gene filters. <a href="https://search.clinicalgenome.org/kb/downloads" target="_blank" rel="noreferrer">ClinGen data</a></small></section>
+<section><h2>Clinical presentation</h2><p id=clinicalStatus role=status>Search HPO features linked to OMIM conditions.</p>
+<div class=row><input id=feature type=search placeholder="Try GDD, seizures or an HPO ID" aria-label="Find clinical feature" autocomplete=off><button id=addFeature>Add feature</button><select id=combine aria-label="Match features"><option>Any selected feature</option><option>All in one condition</option></select></div>
+<div id=suggestions></div><div class=row id=chips></div>
+<div class=row id=quick><small>Quick add</small></div><div class=row style="margin-top:14px"><label><input type=checkbox id=narrow checked> Include more specific HPO terms</label><button id=clearTerms class="plain push">Clear features</button></div>
+<small>Features filter linked conditions. A missing annotation does not rule out a clinical feature.</small></section>
+<section><div class=row><h2>Matching genes</h2><select class=push id=cmaRegion aria-label="CMA interval"><option value="">All intervals</option></select><select id=cmaStatus aria-label="Gene status"><option>All genes</option><option>OMIM genes</option><option>Non-OMIM genes</option><option>With OMIM condition</option></select></div>
+<div class=row style="margin-top:14px"><input id=cmaSearch type=search placeholder="Gene, MIM or condition" aria-label="Filter CMA results"><select id=cmaFormat class=push aria-label="CMA export format"><option>CSV table</option><option>TSV table</option><option>Comma-separated genes</option><option>One gene per line</option></select><button id=cmaExport disabled>↓ Export</button><button id=cmaCopy disabled>Copy genes</button></div>
+<div id=cmaTotal role=status></div><div class=scroll><table><thead><tr><th>Gene</th><th>Span and interval</th><th>OMIM gene</th><th>Condition and inheritance</th><th>Matching features</th></tr></thead><tbody id=cmaRows></tbody></table></div>
+<div class=row><button id=cmaPrev disabled>Previous</button><small id=cmaPage></small><button id=cmaNext disabled>Next</button></div></section>
+<details><summary>How to interpret matches</summary><p>Gene spans use the selected RefSeq build. Copy number is displayed as reported. An overlap or phenotype match alone does not establish dosage sensitivity or CNV pathogenicity. Review partial overlaps and the relevant disease mechanism.</p>
+<p>Feature matches use positive HPO annotations for OMIM conditions. Selecting GDD uses global developmental delay (HP:0001263). More specific terms are included through the HPO hierarchy when enabled. † indicates a link to review in OMIM. GeneMap2 imports made in the AOH tab apply here too. No clinical descriptions are stored.</p></details></div>
 </main>
 <script src="reference.js?v=4"></script>
 <script>
@@ -284,6 +311,7 @@ function add(map,k,s){
  else if(!map.get(k).includes(s))map.get(k).push(s)
 }
 function openTab(alias){
+ ui.cmaView.hidden=true;ui.tabCma.setAttribute('aria-pressed',false)
  history.replaceState(null,'',alias?'#aliases':'#aoh')
  e('aliasView').hidden=!alias;e('aohView').hidden=alias
  e('tabAoh').setAttribute('aria-pressed',!alias)
@@ -421,5 +449,181 @@ e('lookup').onclick=find
 e('sendAlias').onclick=()=>{openTab(true);setInput(symbols(', '));inheritanceBoxes.forEach(b=>b.checked=selected.includes(b.value));e('tabAlias').scrollIntoView()}
 e('aliasList').onchange()
 if(location.hash==='#aliases')openTab(true)
+})()
+</script><script>;(()=>{
+const u=ui,esc=escapeText
+let rs=[],hits=[],out=[],build='',pg=0,terms,clinical,loaded,chosen=[],options=[],version,searchTerms=[]
+const quick={'GDD':'HP:0001263','Seizures':'HP:0001250','Hypotonia':'HP:0001252','Microcephaly':'HP:0000252','Intellectual disability':'HP:0001249'}
+function button(label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;return b}
+async function loadClinical(){
+ if(loaded)return
+ loaded=true;u.clinicalStatus.textContent='Loading HPO annotations…'
+ try{
+ const res=await fetch('clinical.json?v=10')
+ if(!res.ok)throw Error()
+ ;[terms,clinical,version]=await res.json()
+ searchTerms=Object.entries(terms).map(([id,[name,,syn]])=>[id,[id,name,...syn,...Object.keys(quick).filter(k=>quick[k]===id)].map(x=>x.toLowerCase())])
+ u.clinicalStatus.textContent='HPO '+version+' · Clinical features linked to OMIM conditions'
+ for(let [name,id] of Object.entries(quick))if(terms[id])u.quick.append(button(name,()=>add(id)))
+ suggest();renderCma()
+ }catch(err){loaded=false;u.clinicalStatus.replaceChildren('Feature index unavailable. ',button('Retry',loadClinical))}
+}
+const label=id=>terms[id][0]+' ('+id+')'
+function suggest(){
+ const q=u.feature.value.trim().toLowerCase()
+ u.suggestions.replaceChildren();options=[]
+ if(!q||!terms)return
+ options=searchTerms.map(([id,v])=>[id,v.includes(q)?0:v.some(x=>x.startsWith(q))?1:v.some(x=>x.includes(q))?2:3]).filter(x=>x[1]<3).sort((a,b)=>a[1]-b[1]||terms[a[0]][0].length-terms[b[0]][0].length).slice(0,8).map(x=>x[0])
+ for(let id of options)u.suggestions.append(button(label(id),()=>add(id)))
+ if(!options.length)u.suggestions.textContent='No matching HPO term. Try a different name or HP identifier.'
+}
+function add(id){
+ if(!id)return
+ if(!chosen.includes(id))chosen.push(id)
+ u.feature.value='';suggest();chips()
+}
+function chips(){
+ u.chips.replaceChildren(...chosen.map(id=>button(label(id)+' ×',()=>{chosen=chosen.filter(x=>x!==id);chips()})))
+ pg=0;renderCma()
+}
+u.feature.oninput=suggest
+u.feature.onkeydown=ev=>{if(ev.key==='Enter')add(options[0])}
+u.addFeature.onclick=()=>add(options[0])
+u.clearTerms.onclick=()=>{chosen=[];u.feature.value='';suggest();chips()}
+const ancestors=new Map()
+function lineage(id){
+ if(!ancestors.has(id)){
+ const s=new Set([id]);ancestors.set(id,s)
+ for(const p of terms[id]?.[1]||[])for(const a of lineage(p))s.add(a)
+ }
+ return ancestors.get(id)
+}
+function evidence(id){
+ if(!chosen.length)return []
+ const direct=clinical?.[id]||[]
+ const matched=chosen.filter(k=>direct.some(x=>x===k||u.narrow.checked&&lineage(x).has(k)))
+ if(!matched.length||u.combine.selectedIndex&&matched.length!==chosen.length)return null
+ return direct.filter(x=>matched.some(k=>x===k||u.narrow.checked&&lineage(x).has(k))).map(label)
+}
+function parseReport(){
+ let raw=u.report.value.trim().replace(/[×✕]/g,'x').replace(/[–—−]/g,'-')
+ const builds=new Set()
+ raw=raw.replace(/(?:arr\s*)?\[?\s*(?:GRCh|hg|ch)\s*(38|37|19)\s*\]?/ig,(_,n)=>{builds.add(n==='38'?'38':'19');return ' '}).replace(/\barr\b/ig,' ')
+ if(builds.size>1||builds.size&&u.assembly.value&&!builds.has(u.assembly.value))throw Error('Genome builds conflict. Use one build per analysis and check the build selector.')
+ build=[...builds][0]||u.assembly.value
+ if(!build)throw Error('Select the genome build or include arr[GRCh38] or arr[GRCh37] in the report.')
+ const found=[]
+ function insert(c,band,start,end,cn){
+ c=c.toUpperCase()
+ const number=s=>{s=s.replace(/\s/g,'');if(!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(s))throw Error('Check the digits and commas in interval '+(found.length+1));return Number(s.replaceAll(',',''))}
+ const a=number(start),b=number(end),limit=sizes[build][c==='X'?22:c==='Y'?23:+c-1]
+ if(!limit||a<1||a>b||b>limit)throw Error('Check interval '+(found.length+1)+' and genome build. Chromosome '+c+' ends at '+fmt(limit)+' bp.')
+ const n=found.length+1
+ found.push({n,c,a,b,cn:cn?'×'+cn.replace(/\s/g,''):'—',title:n+' · '+(band?c+band.replace(/\s/g,'')+' ':'')+span(c,a,b)})
+ return '\n'
+ }
+ raw=raw.replace(/(?<![\w.])(?:chr)?(2[0-2]|1\d|[1-9XY])\s*((?:[pq]\s*(?:ter|\d+(?:\.\d+)?)[\s-]*){1,2})?\(\s*([\d,\s]+?)\s*[_-]\s*([\d,\s]+?)\s*\)\s*(?:x\s*(\d+(?:[.~]\d+)?))?(?:\s*(?:dn|mat|pat|hmz|inh)\b)?/gi,(_,c,band,a,b,cn)=>insert(c,band,a,b,cn))
+ for(let line of raw.split(/[\n;]/)){
+ line=line.trim().replace(/^[,\s]+|[,\s]+$/g,'')
+ if(!line)continue
+ const m=line.match(/^(?:chr)?(\d{1,2}|X|Y)(?:\s*:\s*|\s+)([\d,]+)(?:\s*[_-]\s*|\s+)([\d,]+)(?:\s*x\s*(\d+))?$/i)
+ if(!m)throw Error('Unrecognised text near “'+line.slice(0,70)+'”. Paste only the array notation or chr:start-end intervals.')
+ insert(m[1],'',m[2],m[3],m[4])
+ }
+ if(!found.length)throw Error('Enter at least one interval with numeric breakpoints.')
+ return found
+}
+let overlaps=[]
+function regionOverlap(){
+ u.dosage.hidden=!rs.length
+ overlaps=[]
+ if(!rs.length)return
+ const dataset=dosageRegions[build==='38'?'38':'37']
+ for(const r of rs)for(const [id,name,c,a,b,hi,ts,date] of dataset){
+ if(c!==r.c||a>r.b||b<r.a)continue
+ const bp=Math.min(b,r.b)-Math.max(a,r.a)+1
+ const percent=n=>bp===n?'100%':bp/n<.0001?'<0.01%':bp/n>.9999?'>99.99%':(bp*100/n).toFixed(2)+'%'
+ overlaps.push([r.title,r.cn,id,name,span(c,a,b),hi||'—',ts||'—',fmt(bp),percent(b-a+1),percent(r.b-r.a+1),date])
+ }
+ overlaps.sort((a,b)=>Number(b[5]==='3'||b[6]==='3')-Number(a[5]==='3'||a[6]==='3'))
+ u.dosageInfo.textContent=overlaps.length+' interval–region matches · '+new Set(overlaps.map(x=>x[2])).size+' distinct regions · '+buildName()+' · ClinGen downloaded '+dosageDate
+ u.dosageRows.innerHTML=overlaps.map(([interval,cn,id,name,loc,hi,ts,bp,coverage,share,date])=>cells([interval.split(' · ')[0]+' '+cn,'<a target="_blank" rel="noreferrer" href="https://search.clinicalgenome.org/kb/gene-dosage/region/'+encodeURIComponent(id)+'">'+esc(id)+'</a> '+esc(name)+'<br><small>'+loc+' '+esc(date)+'</small>',...[hi,ts].map(x=>x==='3'?'<mark>3</mark>':esc(x)),bp,esc(coverage),esc(share)])).join('')
+ u.dosageExport.disabled=!overlaps.length
+}
+u.dosageExport.onclick=()=>{
+ const data=[['CMA interval','Copy number','ClinGen ID','Region name','Region coordinates','HI','TS','Overlap bp','ClinGen region covered','CMA interval covered','Last evaluated','Build'],...overlaps.map(x=>[...x,buildName()])].map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')
+ const a=document.createElement('a');a.download='ClinGen-regions-'+buildName()+'.csv';a.href=URL.createObjectURL(new Blob(['\uFEFF',data],{type:'text/csv;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+function invalidate(){
+ rs=[];hits=[];pg=0;regionOverlap();u.cmaError.textContent=''
+ u.cmaRegion.replaceChildren(new Option('All intervals',''));renderCma()
+}
+function analyse(){
+ invalidate()
+ try{rs=parseReport()}catch(err){u.cmaError.textContent=err.message;return}
+ const by=new Map()
+ for(let r of rs)u.cmaRegion.add(new Option(r.title,r.n))
+ for(let [s,c,a,b] of build==='38'?hg38:hg19){
+ const matches=rs.filter(r=>r.c===c&&(u.overlap.selectedIndex?r.a<=a&&b<=r.b:a<=r.b&&b>=r.a))
+ if(!matches.length)continue
+ if(!by.has(s))by.set(s,{s,loc:[],reg:new Set(),...geneData(s)})
+ const g=by.get(s)
+ g.loc.push(span(c,a,b));matches.forEach(r=>g.reg.add(r.n))
+ }
+ hits=[...by.values()];renderCma();regionOverlap()
+}
+const cells=values=>'<tr>'+values.map(x=>'<td>'+x+'</td>').join('')+'</tr>'
+const buildName=()=>build==='38'?'GRCh38':'GRCh37'
+function renderCma(){
+ const q=u.cmaSearch.value.trim().toLowerCase(),status=u.cmaStatus.selectedIndex
+ const all=hits.filter(g=>{
+ if(status===1&&!g.ids.length||status===2&&g.ids.length||status===3&&!g.ds.length)return false
+ const geneHit=[g.s,...g.ids].some(x=>x.toLowerCase().includes(q))
+ g.conditions=g.ds.map(id=>({id,features:evidence(id)})).filter(o=>o.features!==null&&(geneHit||o.id.includes(q)||conditionTitle(g,o.id).toLowerCase().includes(q)))
+ return g.conditions.length||geneHit&&!chosen.length
+ })
+ const count=r=>{
+ const within=g=>!r||g.reg.has(r.n),v=hits.filter(within)
+ return cells([r?esc(r.title):'Unique total',r?r.cn:'—',r?((r.b-r.a+1)/1e6).toLocaleString('en-US',{maximumFractionDigits:6})+' Mb':'—',fmt(v.length),fmt(v.filter(g=>g.ids.length).length),fmt(v.filter(g=>g.ds.length).length),fmt(all.filter(within).length)])
+ }
+ u.cmaOverview.hidden=!rs.length
+ u.cmaBuild.textContent=buildName()+' · '+u.overlap.value+(localMap?' · GeneMap2 loaded':'')
+ u.cmaCounts.innerHTML=rs.map(count).join('')+count(null)
+ out=all.filter(g=>!u.cmaRegion.value||g.reg.has(+u.cmaRegion.value))
+ const link=id=>'<a target="_blank" rel="noreferrer" href="https://omim.org/entry/'+Number(id)+'">'+Number(id)+'</a>'
+ u.cmaRows.innerHTML=out.slice(pg*50,pg*50+50).map(g=>cells([esc(g.s),g.loc.join('<br>')+'<br><small>Interval '+[...g.reg].join(', ')+'</small>',g.ids.map(id=>link(id)+flag(geneReviews,g.s,id)).join(' ')||'—',g.conditions.map(({id})=>'<div class=disease>'+esc(conditionTitle(g,id))+' '+link(id)+flag(reviews,g.s,id)+' '+modeList(g,id).map(m=>'<mark>'+esc(brief(m))+'</mark>').join(' ')+'</div>').join('')||'—',g.conditions.filter(o=>o.features.length).map(o=>'<div class=disease>'+o.id+' · '+esc(o.features.join(', '))+'</div>').join('')||'—'])).join('')
+ u.cmaTotal.textContent=rs.length?fmt(out.length)+' genes shown · '+fmt(out.filter(g=>g.ids.length).length)+' OMIM genes':'Enter a CMA result or load the example.'
+ u.cmaCopy.textContent='Copy genes'
+ u.cmaExport.disabled=u.cmaCopy.disabled=!out.length
+ u.cmaPrev.disabled=!pg;u.cmaNext.disabled=(pg+1)*50>=out.length
+ u.cmaPage.textContent=out.length?'Page '+(pg+1)+' of '+Math.ceil(out.length/50):''
+}
+u.analyse.onclick=analyse
+u.report.oninput=u.assembly.onchange=invalidate
+u.overlap.onchange=()=>{if(rs.length)analyse()}
+u.cmaSearch.oninput=u.cmaRegion.onchange=u.cmaStatus.onchange=u.narrow.onchange=u.combine.onchange=()=>{pg=0;renderCma()}
+u.cmaNext.onclick=()=>{pg++;renderCma()}
+u.cmaPrev.onclick=()=>{pg--;renderCma()}
+u.resetCma.onclick=()=>{
+ u.report.value=u.cmaSearch.value=u.assembly.value=''
+ u.overlap.selectedIndex=u.cmaStatus.selectedIndex=u.combine.selectedIndex=0;u.narrow.checked=true
+ invalidate();u.clearTerms.onclick()
+}
+u.sampleCma.onclick=()=>{u.resetCma.onclick();u.report.value='arr[GRCh38] 16p11.2(29,600,000_30,200,000)x1, 22q11.21(18,900,000_21,500,000)x3';analyse()}
+const list=sep=>out.map(g=>g.s).join(sep)
+u.cmaCopy.onclick=async()=>{try{await navigator.clipboard.writeText(list(', '));u.cmaCopy.textContent='Copied ✓'}catch{prompt('Copy genes',list(', '))}}
+u.cmaExport.onclick=()=>{
+ const i=u.cmaFormat.selectedIndex,ext=['csv','tsv','txt','txt'][i]
+ const content=i>1?list(i===2?', ':'\n'):'\uFEFF'+[['Gene','Build','Gene span','CMA interval and copy number','OMIM gene','Conditions and inheritance','Selected HPO','Matching HPO by condition','HPO release','Overlap'],...out.map(g=>[g.s,buildName(),g.loc.join(' | '),[...g.reg].map(n=>rs[n-1].title+' '+rs[n-1].cn).join(' | '),g.ids.join(' | '),g.conditions.map(({id})=>id+' '+conditionTitle(g,id)+' ('+modeList(g,id).join(', ')+')'+(reviews.has(g.s+':'+id)?' †':'')).join(' | '),chosen.map(label).join(' | '),g.conditions.filter(o=>o.features.length).map(o=>o.id+' '+o.features.join(', ')).join(' | '),version||'',u.overlap.value])].map(row=>row.map(v=>'"'+v.replaceAll('"','""')+'"').join(i?'\t':',')).join('\r\n')
+ const a=document.createElement('a');a.download='CMA-'+buildName()+'.'+ext;a.href=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+u.tabCma.onclick=()=>{
+ history.replaceState(null,'','#cma')
+ u.aohView.hidden=u.aliasView.hidden=true;u.cmaView.hidden=false
+ for(let b of [u.tabAoh,u.tabAlias,u.tabCma])b.setAttribute('aria-pressed',b===u.tabCma)
+ for(let g of hits)Object.assign(g,geneData(g.s))
+ loadClinical();renderCma()
+}
+if(location.hash==='#cma')u.tabCma.onclick()
 })()
 </script></html>
