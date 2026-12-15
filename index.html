@@ -269,13 +269,14 @@ if(!mims){
 </script><script>\n;(()=>{
 const e=id=>document.getElementById(id),esc=s=>escapeText(String(s)),upper=s=>s.toUpperCase()
 let pending,ready=false,results=[],filtered=[],list=[],pg=0,inputs=[],data
-const official=new Map(),alt=new Map(),ids=new Map(),symbols=new Map()
+const official=new Map(),alt=new Map(),ids=new Map(),ncbiSymbols=new Map()
 function add(map,k,s){
  k=upper(k)
  if(!map.has(k))map.set(k,[s])
  else if(!map.get(k).includes(s))map.get(k).push(s)
 }
 function openTab(alias){
+ history.replaceState(null,'',alias?'#aliases':'#aoh')
  e('aliasView').hidden=!alias;e('aohView').hidden=alias
  e('tabAoh').setAttribute('aria-pressed',!alias)
  e('tabAlias').setAttribute('aria-pressed',alias)
@@ -295,7 +296,7 @@ function load(){
  data=geneCatalog
  for(const s of Object.keys(data)){
  const [id,h,type,prev,aliases]=data[s]
- add(h?official:symbols,s,s)
+ add(h?official:ncbiSymbols,s,s)
  if(h)ids.set(h,s)
  if(id)ids.set(id,s)
  for(const name of [...prev,...aliases])add(alt,name,s)
@@ -319,7 +320,7 @@ function lookupOne(input){
  targets=ids.has(id)?[ids.get(id)]:[]
  reason=id==='-'?'Discontinued':seen.size?'Merged ID':num?'Gene ID':'HGNC ID'
  }else{
- targets=official.get(k)||symbols.get(k)||alt.get(k)||[]
+ targets=official.get(k)||ncbiSymbols.get(k)||alt.get(k)||[]
  }
  if(!targets.length)return [{input,s:'',why:reason==='Discontinued'?reason:'Unresolved',prev:[],aliases:[],mim:[],type:'',id:'',h:'',flags:['unresolved',...(/^LOC\d+$/.test(k)?['loc']:[])]}]
  return targets.map(s=>{
@@ -396,5 +397,6 @@ e('aliasExample').onclick=()=>setInput('PEDS1, TMEM189, FAM65C, PELATON, LINC012
 e('lookup').onclick=find
 e('sendAlias').onclick=()=>{openTab(true);setInput(symbols(', '));e('tabAlias').scrollIntoView()}
 e('aliasList').onchange()
+if(location.hash==='#aliases')openTab(true)
 })()
 </script></html>
