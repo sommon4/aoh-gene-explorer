@@ -9,7 +9,11 @@
 <section><div class="entry"><div><div class=row><label for=regions>Genomic regions</label><button class="plain push" id=example>Load example</button><button class=plain id=clear>Clear</button></div>
 <textarea id=regions spellcheck=false autocomplete=off placeholder="chr7:117,000,000-118,000,000&#10;chr12:102,500,000-103,500,000"></textarea>
 <small>Paste a long report list like 7q31.2(117,000,000_118,000,000), including wrapped lines. Also accepts chr:start-end or three spreadsheet columns.</small></div>
-<div class=side><label for=build>Genome build</label><select id=build><option value=38>GRCh38 (hg38)</option><option value=19>GRCh37 (hg19)</option></select><label for=mode>Coordinates</label><select id=mode><option>1-based, inclusive</option><option>BED · 0-based, end exclusive</option></select><button class=primary id=run>Find genes　→</button></div></div><div id=err role=alert></div><div id=map></div></section>
+<div class=side><label for=build>Genome build</label><select id=build><option value=38>GRCh38 (hg38)</option><option value=19>GRCh37 (hg19)</option></select><label for=mode>Coordinates</label><select id=mode><option>1-based, inclusive</option><option>BED · 0-based, end exclusive</option></select><button class=primary id=run>Find genes　→</button></div></div><div id=err role=alert></div><details style="margin:14px 0 0"><summary>Use an official OMIM GeneMap2 file</summary>
+<p>Choose <b>genemap2.txt</b> or <b>genemap2.txt.gz</b> from <a href="https://www.omim.org/downloads/" target="_blank" rel="noreferrer">OMIM Downloads</a>. The file stays in this tab until you remove it or reload. Only gene and condition identifiers, names, mapping keys and inheritance are used.</p>
+<div class=row><input type=file id=mapFile aria-label="Import GeneMap2" accept=".txt,.gz,.tsv"><button id=removeMap hidden>Remove GeneMap2</button></div>
+<p>GeneMap2 adds links to the bundled data and supplies names and inheritance for matching pairs. Missing inheritance falls back to HPO when available. GeneMap2 labels show the mapping key in parentheses. A question mark denotes a provisional association. Braces indicate susceptibility and brackets indicate a nondisease trait. Only mapped genes and conditions with MIM IDs are imported.</p></details>
+<div id=localStatus style="font-size:13px;color:#006e74;margin-top:8px" role=status>Using bundled HGNC, HPO and NCBI data.</div><div id=fileError role=alert style="color:#ab3025"></div><div id=map></div></section>
 <section><div class=row><h2>Gene results</h2><select id=format aria-label="Export format" class=push><option>CSV table</option><option>TSV table</option><option>Comma-separated genes</option><option>One gene per line</option></select><button id=save disabled>↓ Export</button><button id=copy disabled>Copy genes</button></div>
 <div class=row id=filters></div><fieldset id=modes><legend>Inheritance</legend><div class=row>
 <label><input type=checkbox value=AR> AR · Autosomal recessive</label>
@@ -38,12 +42,76 @@ const boxes=[...ui.modes.querySelectorAll('input')]
 const labels=['All genes','Only OMIM genes']
 const reviews=new Set(exceptions),geneReviews=new Set(geneExceptions)
 let selected=[]
+let localMap=null
+const localRecord=(g,id)=>localMap?.genes.get(g.s)?.records.get(id)
+const conditionTitle=(g,id)=>localRecord(g,id)?.title||titleFor(id)
+function geneData(s){
+ const local=localMap?.genes.get(s)
+ return {ids:[...new Set([...(local?.ids||[]),...(mims?.[s]||[])])],ds:[...new Set([...(local?.records.keys()||[]),...(conditions[s]||[])])]}
+}
+function loadMap(text){
+ const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/)
+ const idx=lines.findIndex(l=>l.includes('\t')&&/Mim Number/i.test(l)&&/Phenotypes/i.test(l))
+ if(idx<0)throw Error('Choose a current tab-separated genemap2.txt file. Older pipe-delimited files and mim2gene.txt do not provide the required columns.')
+ const headers=lines[idx].split('\t').map(x=>x.trim().toLowerCase())
+ const col=headers.indexOf('approved gene symbol'),mim=headers.indexOf('mim number'),ph=headers.indexOf('phenotypes')
+ if(Math.min(col,mim,ph)<0)throw Error('Missing required gene or phenotype columns.')
+ const date=lines.slice(0,idx).join('\n').match(/(?:generated|updated|date)[^\n]*?(\d{4}[-/]\d\d[-/]\d\d)/i)?.[1]||'date unavailable'
+ const lookup=new Map(),known=new Set([...hg38,...hg19].map(r=>r[0]))
+ for(let [s,ids] of Object.entries(mims||{}))for(let id of ids)lookup.set(id,lookup.has(id)?null:s)
+ const genes=new Map()
+ let added=0,matched=0,skipped=0,unmapped=0
+ for(let l of lines.slice(idx+1)){
+   if(!l.trim()||l.startsWith('#'))continue
+   const f=l.split('\t'),id=f[mim]?.trim(),sym=f[col]?.trim()
+   const s=known.has(sym)?sym:lookup.get(id)
+   if(!s||!known.has(s)||!/^\d{6}$/.test(id)){unmapped++;continue}
+   if(!genes.has(s))genes.set(s,{ids:new Set(),records:new Map()})
+   const entry=genes.get(s)
+   entry.ids.add(id)
+   for(const raw of (f[ph]||'').split(/;\s*/)){
+     if(!raw.trim())continue
+     const hit=raw.trim().match(/^(.+),\s*(\d{6})\s*([}\]]?)\s*\(([1-4])\)\s*([}\]]?)(?:,\s*(.*))?$/)
+     if(!hit){skipped++;continue}
+     const [,name,n,close,key,last,rest]=hit
+     const modes=(rest||'').split(/,\s*/).map(x=>x.trim()).filter(Boolean)
+     const record=entry.records.get(n)
+     if(!record){
+       if(conditions[s]?.includes(n))matched++
+       else added++
+     }
+     entry.records.set(n,{title:name+close+last,key,modes:[...new Set([...(record?.modes||[]),...modes])]})
+   }
+ }
+ if(!matched&&!added)throw Error('No gene–condition pairs with MIM IDs matched this reference. Check the file format.')
+ return {genes,date,summary:'GeneMap2 · '+date+' · '+fmt(genes.size)+' mapped genes · '+fmt(matched)+' shared pairs · '+fmt(added)+' additional pairs · '+fmt(unmapped)+' unmapped rows · '+fmt(skipped)+' phenotype entries without a usable ID or format.'}
+}
+function applyMap(data){
+ localMap=data
+ ui.localStatus.textContent=data?.summary||'Using bundled HGNC, HPO and NCBI data.'
+ ui.removeMap.hidden=!data
+ for(const g of genes)Object.assign(g,geneData(g.s))
+ page=0;draw()
+}
+ui.removeMap.onclick=()=>{ui.fileError.textContent='';applyMap(null)}
+ui.mapFile.onchange=async()=>{
+ const file=ui.mapFile.files[0]
+ if(!file)return
+ ui.fileError.textContent=''
+ ui.mapFile.disabled=true
+ try{
+  const stream=/\.gz$/i.test(file.name)?file.stream().pipeThrough(new DecompressionStream('gzip')):file.stream()
+  applyMap(loadMap(await new Response(stream).text()))
+ }catch(e){ui.fileError.textContent=e.message}
+ finally{ui.mapFile.disabled=false;ui.mapFile.value=''}
+}
+
 const note=(g,id)=>recordNotes[g.s+':'+id]||''
-const modeList=(g,id)=>note(g,id).includes('somatic')?['Somatic susceptibility']:(inheritance[id]||['Unknown'])
+const modeList=(g,id)=>localRecord(g,id)?.modes.length?localRecord(g,id).modes:note(g,id).includes('somatic')?['Somatic susceptibility']:(inheritance[id]||['Unknown'])
 function category(name){
  if(name==='Unknown')return 'Unknown'
- if(/somatic/i.test(name))return 'Other'
- if(/x-linked/i.test(name))return 'XL'
+ if(/somatic|pseudoautosomal/i.test(name))return 'Other'
+ if(/x[- ]linked/i.test(name))return 'XL'
  if(/^autosomal recessive/i.test(name))return 'AR'
  if(/^autosomal dominant/i.test(name))return 'AD'
  return 'Other'
@@ -63,7 +131,7 @@ function draw(){
    if(i>0&&!g.ids.length)return false
    const ds=visibleConditions(g,i)
    if(selected.length&&!ds.length)return false
-   return !query||[g.s,...g.ids,...ds,...ds.map(titleFor)].some(x=>x.toLowerCase().includes(query))
+   return !query||[g.s,...g.ids,...ds,...ds.map(id=>conditionTitle(g,id))].some(x=>x.toLowerCase().includes(query))
  }))
  ui.filters.replaceChildren(...labels.map((s,i)=>{
  let b=document.createElement('button')
@@ -78,7 +146,7 @@ function draw(){
  ui.save.disabled=ui.copy.disabled=!shown.length
  ui.copy.textContent='Copy genes'
  const link=i=>'<a target="_blank" rel="noreferrer" href="https://omim.org/entry/'+parseInt(i)+'">'+parseInt(i)+'</a>'
- ui.rows.innerHTML=shown.slice(page*50,page*50+50).map(g=>'<tr><td>'+g.s+'</td><td>'+g.loc.join('<br>')+'</td><td>'+[...g.reg].join(', ')+'</td><td>'+(g.ids.map(id=>link(id)+flag(geneReviews,g.s,id)).join(' ')||(mims?'—':'Unavailable'))+'</td><td>'+(visibleConditions(g).map(id=>'<div class=disease>'+escapeText(titleFor(id))+' '+link(id)+flag(reviews,g.s,id)+(note(g,id)&&!note(g,id).includes('somatic')?' <small>NCBI · '+escapeText(note(g,id))+'</small> ':' ')+modeList(g,id).map(m=>'<mark>'+escapeText(brief(m))+'</mark>').join('')+'</div>').join('')||'—')+'</td></tr>').join('')
+ ui.rows.innerHTML=shown.slice(page*50,page*50+50).map(g=>'<tr><td>'+g.s+'</td><td>'+g.loc.join('<br>')+'</td><td>'+[...g.reg].join(', ')+'</td><td>'+(g.ids.map(id=>link(id)+flag(geneReviews,g.s,id)).join(' ')||(mims?'—':'Unavailable'))+'</td><td>'+(visibleConditions(g).map(id=>'<div class=disease>'+escapeText(conditionTitle(g,id))+' '+link(id)+(localRecord(g,id)?' <mark>GeneMap2 ('+localRecord(g,id).key+')</mark> ':' ')+flag(reviews,g.s,id)+(note(g,id)&&!note(g,id).includes('somatic')?' <small>NCBI · '+escapeText(note(g,id))+'</small> ':' ')+modeList(g,id).map(m=>'<mark>'+escapeText(brief(m))+'</mark>').join('')+'</div>').join('')||'—')+'</td></tr>').join('')
  ui.page.textContent=shown.length?'Page '+(page+1)+' of '+Math.ceil(shown.length/50):'No matching genes'
  ui.prev.disabled=!page;ui.next.disabled=(page+1)*50>=shown.length
 }
@@ -121,7 +189,7 @@ function run(){
  for(let [s,c,a,b] of ui.build.value==='38'?hg38:hg19){
  let matches=grouped[c]?.filter(r=>a<=r.b&&b>=r.a)
  if(!matches?.length)continue
- if(!hits.has(s))hits.set(s,{s,loc:[],reg:new Set(),ids:mims?.[s]||[],ds:conditions[s]||[]})
+ if(!hits.has(s))hits.set(s,{s,loc:[],reg:new Set(),...geneData(s)})
  let g=hits.get(s);g.loc.push(span(c,a,b));matches.forEach(r=>g.reg.add(r.n))
  }
  genes=[...hits.values()];active=true;draw()
@@ -136,7 +204,7 @@ const symbols=sep=>shown.map(g=>g.s).join(sep)
 ui.copy.onclick=async()=>{try{await navigator.clipboard.writeText(symbols(', '));ui.copy.textContent='Copied ✓'}catch{prompt('Copy gene symbols',symbols(', '))}}
 ui.save.onclick=()=>{
  const i=ui.format.selectedIndex,sep=i?'\t':',',ext=['csv','tsv','txt','txt'][i]
- const data=i>1?symbols(i===2?', ':'\n'):'\uFEFF'+[['Gene','Build','Gene spans (1-based)','Overlapping regions (1-based)','OMIM gene','OMIM condition IDs','Condition names and IDs','Inheritance by condition','NCBI comments','NCBI review needed (MIM IDs)'],...shown.map(g=>[g.s,ui.build.selectedOptions[0].text,g.loc.join(' | '),[...g.reg].map(n=>ui.region.options[n].text).join(' | '),mims?g.ids.join(' | '):'Unavailable',visibleConditions(g).map(x=>parseInt(x)).join(' | '),visibleConditions(g).map(x=>titleFor(x)+' (OMIM '+parseInt(x)+')').join(' | '),visibleConditions(g).map(x=>x+' '+modeList(g,x).join(', ')).join(' | '),visibleConditions(g).filter(x=>note(g,x)).map(x=>x+' '+note(g,x)).join(' | '),[...g.ids.filter(x=>geneReviews.has(g.s+':'+x)),...visibleConditions(g).filter(x=>reviews.has(g.s+':'+x))].join(' | ')])].map(r=>r.map(x=>'"'+x.replaceAll('"','""')+'"').join(sep)).join('\r\n')
+ const data=i>1?symbols(i===2?', ':'\n'):'\uFEFF'+[['Gene','Build','Gene spans (1-based)','Overlapping regions (1-based)','OMIM gene','OMIM condition IDs','Condition names and IDs','Inheritance by condition','GeneMap2 file date','GeneMap2 condition IDs and mapping keys','NCBI comments','NCBI review needed (MIM IDs)'],...shown.map(g=>[g.s,ui.build.selectedOptions[0].text,g.loc.join(' | '),[...g.reg].map(n=>ui.region.options[n].text).join(' | '),mims?g.ids.join(' | '):'Unavailable',visibleConditions(g).map(x=>parseInt(x)).join(' | '),visibleConditions(g).map(x=>conditionTitle(g,x)+' (OMIM '+parseInt(x)+')').join(' | '),visibleConditions(g).map(x=>x+' '+modeList(g,x).join(', ')).join(' | '),localMap?.date||'',visibleConditions(g).filter(x=>localRecord(g,x)).map(x=>x+' ('+localRecord(g,x).key+')').join(' | '),visibleConditions(g).filter(x=>note(g,x)).map(x=>x+' '+note(g,x)).join(' | '),[...g.ids.filter(x=>geneReviews.has(g.s+':'+x)),...visibleConditions(g).filter(x=>reviews.has(g.s+':'+x))].join(' | ')])].map(r=>r.map(x=>'"'+(/^[=+@-]/.test(x)?"'"+x:x).replaceAll('"','""')+'"').join(sep)).join('\r\n')
  let a=document.createElement('a');a.download='AOH-hg'+ui.build.value+'-'+labels[filter].replaceAll(' ','-')+'.'+ext;a.href=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
 reset()
@@ -148,7 +216,7 @@ if(!mims){
  if(k<0)throw Error()
  mims={}
  for(let l of ls){let f=l.split('\t');if(f[k])mims[f[1]]=f[k].match(/\d{6}/g)||[]}
- for(let g of genes)g.ids=mims[g.s]||[]
+ for(let g of genes)Object.assign(g,geneData(g.s))
  ui.msg.textContent='';draw()
  }).catch(()=>ui.msg.textContent='HGNC gene IDs unavailable. Only the all-genes view is available.')
 }
