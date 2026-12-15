@@ -43,3 +43,5 @@ except Exception as e:
 lines.append(line('omim',mim))
 lines.append(line('snapshot',f'{source} · HGNC downloaded {datetime.date.today()} · HPO annotations 2 September 2026. Matched by symbol.'))
 Path('public/reference.js').write_text('\n'.join(lines))
+with open('public/reference.js','a') as out:
+    out.write('\n'+line('conditionNames',json.loads(Path('conditions.json').read_text())))

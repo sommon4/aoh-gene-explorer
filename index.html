@@ -1,6 +1,7 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>AOH Gene Explorer</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:#152e44;font:15px/1.55 system-ui,sans-serif}header{background:#102e45;color:white}main,nav{width:min(1150px,92%);margin:auto}nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{height:68px;font-size:18px;font-weight:650}nav svg{width:34px}nav small{color:#a1dfd9;margin-left:auto;font-weight:500}h1{font-size:clamp(28px,4vw,38px);letter-spacing:-1.3px;margin:34px 0 0}p{margin:4px 0 20px;color:#52697d}section{background:white;padding:24px;border:1px solid #dbe4ec;border-radius:16px;margin:18px 0;box-shadow:0 4px 14px #10304a06}.entry{display:grid;grid-template-columns:2fr 1fr;gap:25px}button,input,select,textarea{border:1px solid #cbd8e1;border-radius:8px;font:inherit;padding:9px 13px;background:white;color:inherit;max-width:100%}button,summary,select{cursor:pointer}button{font-weight:600;font-size:14px}button:hover{background:#eff8f7;border-color:#13857d}button:disabled{opacity:.5;cursor:default}.primary,.primary:hover{background:#00776f;color:white;border-color:#00776f}.primary:hover{background:#00625c}textarea{background:#f8fafc;resize:vertical;width:100%;margin:9px 0 0;font:15px/1.7 ui-monospace,monospace;height:165px}label,summary{font-weight:650}small,details,#msg{font-size:13px;color:#52697d}.side>*{display:block;width:100%;margin-bottom:9px}.side button{margin:18px 0 0;padding:12px}.push{margin-left:auto}.plain{border:0;color:#00776f;padding:4px}h2{margin:0;font-size:21px}#filters{margin:18px 0}#filters button[aria-pressed=true]{background:#153850;color:white;border-color:#153850}#filters span{font-weight:400;margin-left:7px;opacity:.85}a{color:#006e74;text-underline-offset:3px}.scroll{overflow:auto;margin:17px 0}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}td,th{padding:13px 10px;border-bottom:1px solid #e1e9ee}th{background:#f3f7fa;font-size:12px;color:#486079}td:first-child{font-weight:700}td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}mark{background:#d7f5ed;color:#006559;padding:3px 6px;border-radius:5px;font-size:12px}#empty{text-align:center;padding:24px 0;color:#607689}details{margin:22px 0 50px}details p{max-width:850px;margin:12px 0}#err{color:#ab3025}input{min-width:0}#map{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:12px}.track{background:#e1e9f1;border-radius:6px;height:8px;position:relative}.track i{background:#008a80;border-radius:6px;position:absolute;height:100%;min-width:2px} @media(max-width:720px){.entry{grid-template-columns:1fr;gap:12px}section{padding:16px}nav small{display:none}.row{gap:8px}.push{margin-left:0}button,select{font-size:13px}}
+#filters button+button{position:relative;margin-left:20px}#filters button+button:before{content:"→";position:absolute;left:-25px;color:#638198}.disease{min-width:225px;line-height:1.45}.disease+.disease{border-top:1px solid #e2eaef;margin-top:7px;padding-top:7px}.disease a{white-space:nowrap;font-size:13px}#q{width:285px}td{vertical-align:top}#filters{margin-bottom:8px}#msg{margin-top:5px}@media(max-width:660px){#filters{display:grid;grid-template-columns:1fr;gap:14px}#filters button+button{margin:0}#filters button+button:before{content:"↓";top:-17px;left:49%;line-height:15px}}
 </style>
 <header><nav><svg viewBox="0 0 36 36" fill="none" stroke="#65ded0" stroke-width="4" stroke-linecap="round"><path d="M6 10v16M14 4v11m0 7v10M22 7v17m0 6v1M30 13v10"/></svg>AOH Gene Explorer<small>●　Coordinates stay in your browser</small></nav></header>
 <main><h1>Find genes in AOH regions</h1><p>Explore regions of absence of heterozygosity and identify genes linked to recessive conditions.</p>
@@ -9,38 +10,49 @@
 <small>Paste a long report list like 7q31.2(117,000,000_118,000,000), including wrapped lines. Also accepts chr:start-end or three spreadsheet columns.</small></div>
 <div class=side><label for=build>Genome build</label><select id=build><option value=38>GRCh38 (hg38)</option><option value=19>GRCh37 (hg19)</option></select><label for=mode>Coordinates</label><select id=mode><option>1-based, inclusive</option><option>BED · 0-based, end exclusive</option></select><button class=primary id=run>Find genes　→</button></div></div><div id=err role=alert></div><div id=map></div></section>
 <section><div class=row><h2>Gene results</h2><select id=format aria-label="Export format" class=push><option>CSV table</option><option>TSV table</option><option>Comma-separated genes</option><option>One gene per line</option></select><button id=save disabled>↓ Export</button><button id=copy disabled>Copy genes</button></div>
-<div class=row id=filters></div><div id=msg role=status></div>
-<div id=results hidden><div class=row style="margin-top:14px"><input type=search id=q placeholder="Search gene or MIM number" aria-label="Search gene or MIM number"><select id=region aria-label="Filter by region"></select><small class=push id=count aria-live=polite></small></div>
-<div class=scroll><table><thead><tr><th>Gene</th><th>Gene span</th><th>Region</th><th>OMIM gene</th><th>OMIM conditions</th></tr></thead><tbody id=rows></tbody></table></div><div class=row><button id=prev>Previous</button><small id=page></small><button id=next>Next</button></div></div>
+<div class=row id=filters></div><small>The OMIM filter keeps genes with a gene MIM number. The recessive filter narrows that list to genes with an autosomal recessive (AR) condition and shows only those conditions.</small><div id=msg role=status></div>
+<div id=results hidden><div class=row style="margin-top:14px"><input type=search id=q placeholder="Gene, condition or MIM number" aria-label="Gene, condition or MIM number"><select id=region aria-label="Filter by region"></select><small class=push id=count aria-live=polite></small></div>
+<div class=scroll><table><thead><tr><th>Gene</th><th>Gene span</th><th>Region</th><th>OMIM gene</th><th>Condition and OMIM ID</th></tr></thead><tbody id=rows></tbody></table></div><div class=row><button id=prev>Previous</button><small id=page></small><button id=next>Next</button></div></div>
 <div id=empty>Enter regions above or load the example to explore genes.</div></section>
 <details><summary>Data sources, coverage and interpretation</summary>
 <p>Any overlap with a RefSeq transcript span on chromosomes 1–22, X or Y counts, including introns. Overlapping transcripts are merged by symbol. Each gene is counted once. Displayed spans are 1-based inclusive. The tracks show the input intervals relative to chromosome length.</p>
 <p>OMIM gene links come from <a href="https://www.genenames.org/download/archive/">HGNC</a>. Condition links use Mendelian associations from <a href="https://hpo.jax.org/data/annotations">Human Phenotype Ontology</a> genes_to_disease and phenotype.hpoa. AR means at least one linked OMIM condition has an autosomal recessive annotation (HP:0000007). Other inheritance patterns may coexist. A dash means no match in this snapshot. Missing annotations or changed symbols can cause omissions. Confirm candidate genes in <a href="https://www.omim.org/">OMIM</a> before clinical use.</p>
 <p id=version>RefSeq snapshot via AutoPVS1 (release unspecified), HPO annotations 2 September 2026. Matched by symbol.</p></details></main>
-<script src="reference.js"></script>
+<script src="reference.js?v=2"></script>
 <script>
 const $=id=>document.getElementById(id),ui=Object.fromEntries([...document.querySelectorAll('[id]')].map(e=>[e.id,e]))
 const sizes={38:[248956422,242193529,198295559,190214555,181538259,170805979,159345973,145138636,138394717,133797422,135086622,133275309,114364328,107043718,101991189,90338345,83257441,80373285,58617616,64444167,46709983,50818468,156040895,57227415],19:[249250621,243199373,198022430,191154276,180915260,171115067,159138663,146364022,141213431,135534747,135006516,133851895,115169878,107349540,102531392,90354753,81195210,78077248,59128983,63025520,48129895,51304566,155270560,59373566]}
 let genes=[],shown=[],filter=0,page=0,active=false,mims=typeof omim==='undefined'?null:omim
 const fmt=n=>n.toLocaleString('en-US'),span=(c,a,b)=>'chr'+c+':'+fmt(a)+'–'+fmt(b)
-const tests=[g=>true,g=>g.ids.length,g=>g.ds.length,g=>g.ds.some(i=>i.endsWith('*'))]
-const labels=['All genes','OMIM gene','OMIM condition','Autosomal recessive']
+const namesById=typeof conditionNames==='undefined'?{}:conditionNames
+const titleFor=id=>namesById[parseInt(id)]||'Name unavailable'
+const recessive=id=>id.endsWith('*')
+const labels=['All genes','Only OMIM genes','Only recessive genes']
+const visibleConditions=(g,i=filter)=>i===2?g.ds.filter(recessive):g.ds
+const escapeText=text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 function draw(){
- const base=genes.filter(g=>(!ui.region.value||g.reg.has(+ui.region.value))&&[g.s,...g.ids,...g.ds].join(' ').toLowerCase().includes(ui.q.value.trim().toLowerCase()))
+ const query=ui.q.value.trim().toLowerCase()
+ const base=genes.filter(g=>!ui.region.value||g.reg.has(+ui.region.value))
+ const groups=labels.map((_,i)=>base.filter(g=>{
+   if(i>0&&!g.ids.length)return false
+   const ds=visibleConditions(g,i)
+   if(i===2&&!ds.length)return false
+   return !query||[g.s,...g.ids,...ds,...ds.map(titleFor)].some(x=>x.toLowerCase().includes(query))
+ }))
  ui.filters.replaceChildren(...labels.map((s,i)=>{
  let b=document.createElement('button')
- b.innerHTML=s+'<span>'+(!active||i===1&&!mims?'—':fmt(base.filter(tests[i]).length))+'</span>'
- b.disabled=!active||i===1&&!mims
+ b.innerHTML=s+'<span>'+(!active||i>0&&!mims?'—':fmt(groups[i].length))+'</span>'
+ b.disabled=!active||i>0&&!mims
  b.setAttribute('aria-pressed',filter===i)
  b.onclick=()=>{filter=i;page=0;draw()}
  return b}))
- shown=base.filter(tests[filter])
+ shown=groups[filter]
  ui.results.hidden=!active;ui.empty.hidden=active
  ui.count.textContent=fmt(shown.length)+' genes'
  ui.save.disabled=ui.copy.disabled=!shown.length
  ui.copy.textContent='Copy genes'
  const link=i=>'<a target="_blank" rel="noreferrer" href="https://omim.org/entry/'+parseInt(i)+'">'+parseInt(i)+'</a>'+(i.endsWith('*')?' <mark>AR</mark>':'')
- ui.rows.innerHTML=shown.slice(page*50,page*50+50).map(g=>'<tr><td>'+g.s+'</td><td>'+g.loc.join('<br>')+'</td><td>'+[...g.reg].join(', ')+'</td><td>'+(g.ids.map(link).join(' ')||(mims?'—':'Unavailable'))+'</td><td>'+(g.ds.map(link).join(' · ')||'—')+'</td></tr>').join('')
+ ui.rows.innerHTML=shown.slice(page*50,page*50+50).map(g=>'<tr><td>'+g.s+'</td><td>'+g.loc.join('<br>')+'</td><td>'+[...g.reg].join(', ')+'</td><td>'+(g.ids.map(link).join(' ')||(mims?'—':'Unavailable'))+'</td><td>'+(visibleConditions(g).map(id=>'<div class=disease>'+escapeText(titleFor(id))+' '+link(id)+'</div>').join('')||'—')+'</td></tr>').join('')
  ui.page.textContent=shown.length?'Page '+(page+1)+' of '+Math.ceil(shown.length/50):'No matching genes'
  ui.prev.disabled=!page;ui.next.disabled=(page+1)*50>=shown.length
 }
@@ -98,7 +110,7 @@ const symbols=sep=>shown.map(g=>g.s).join(sep)
 ui.copy.onclick=async()=>{try{await navigator.clipboard.writeText(symbols(', '));ui.copy.textContent='Copied ✓'}catch{prompt('Copy gene symbols',symbols(', '))}}
 ui.save.onclick=()=>{
  const i=ui.format.selectedIndex,sep=i?'\t':',',ext=['csv','tsv','txt','txt'][i]
- const data=i>1?symbols(i===2?', ':'\n'):'\uFEFF'+[['Gene','Build','Gene spans (1-based)','Overlapping regions (1-based)','OMIM gene','OMIM Mendelian conditions','AR condition IDs'],...shown.map(g=>[g.s,ui.build.selectedOptions[0].text,g.loc.join(' | '),[...g.reg].map(n=>ui.region.options[n].text).join(' | '),mims?g.ids.join(' | '):'Unavailable',g.ds.map(x=>parseInt(x)).join(' | '),g.ds.filter(x=>x.endsWith('*')).map(x=>parseInt(x)).join(' | ')])].map(r=>r.map(x=>'"'+x.replaceAll('"','""')+'"').join(sep)).join('\r\n')
+ const data=i>1?symbols(i===2?', ':'\n'):'\uFEFF'+[['Gene','Build','Gene spans (1-based)','Overlapping regions (1-based)','OMIM gene','OMIM condition IDs','Condition names and IDs','AR condition IDs'],...shown.map(g=>[g.s,ui.build.selectedOptions[0].text,g.loc.join(' | '),[...g.reg].map(n=>ui.region.options[n].text).join(' | '),mims?g.ids.join(' | '):'Unavailable',visibleConditions(g).map(x=>parseInt(x)).join(' | '),visibleConditions(g).map(x=>titleFor(x)+' (OMIM '+parseInt(x)+')').join(' | '),g.ds.filter(x=>x.endsWith('*')).map(x=>parseInt(x)).join(' | ')])].map(r=>r.map(x=>'"'+x.replaceAll('"','""')+'"').join(sep)).join('\r\n')
  let a=document.createElement('a');a.download='AOH-hg'+ui.build.value+'-'+labels[filter].replaceAll(' ','-')+'.'+ext;a.href=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
 reset()
@@ -112,6 +124,6 @@ if(!mims){
  for(let l of ls){let f=l.split('\t');if(f[k])mims[f[1]]=f[k].match(/\d{6}/g)||[]}
  for(let g of genes)g.ids=mims[g.s]||[]
  ui.msg.textContent='';draw()
- }).catch(()=>ui.msg.textContent='HGNC gene IDs unavailable. OMIM condition and AR filters still work.')
+ }).catch(()=>ui.msg.textContent='HGNC gene IDs unavailable. Only the all-genes view is available.')
 }
 </script></html>
