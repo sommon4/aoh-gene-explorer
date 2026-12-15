@@ -18,15 +18,15 @@
 <label><input type=checkbox value=Other> Other</label>
 <label><input type=checkbox value=Unknown> Unknown</label>
 <button id=any class=plain>Clear filters</button></div></fieldset>
-<small>Choose any combination. XL includes X-linked dominant and recessive. Other includes somatic and mitochondrial annotations when available. Unknown means no mapped mode for a linked condition. <b>†</b> Review this link in OMIM.</small><div id=msg role=status></div>
+<small>Choose any combination. XL includes X-linked dominant and recessive. Other includes somatic, mitochondrial, pseudoautosomal and other annotated modes. Unknown means no mapped mode for a linked condition. <b>†</b> Review this link in OMIM.</small><div id=msg role=status></div>
 <div id=results hidden><div class=row style="margin-top:14px"><input type=search id=q placeholder="Gene, condition or MIM number" aria-label="Gene, condition or MIM number"><select id=region aria-label="Filter by region"></select><small class=push id=count aria-live=polite></small></div>
 <div class=scroll><table><thead><tr><th>Gene</th><th>Gene span</th><th>Region</th><th>OMIM gene</th><th>Condition and OMIM ID</th></tr></thead><tbody id=rows></tbody></table></div><div class=row><button id=prev>Previous</button><small id=page></small><button id=next>Next</button></div></div>
 <div id=empty>Enter regions above or load the example to explore genes.</div></section>
 <details><summary>Data sources, coverage and interpretation</summary>
 <p>Any overlap with a RefSeq transcript span on chromosomes 1–22, X or Y counts, including introns. Overlapping transcripts are merged by symbol. Each gene is counted once. Displayed spans are 1-based inclusive. The tracks show the input intervals relative to chromosome length.</p>
-<p>OMIM gene links come from <a href="https://www.genenames.org/download/archive/">HGNC</a>. Condition links use Mendelian associations from <a href="https://hpo.jax.org/data/annotations">Human Phenotype Ontology</a> genes_to_disease and phenotype.hpoa. The OMIM view requires a gene MIM number. Inheritance applies to individual conditions. A dagger (†) indicates that the HGNC gene link or HPO association did not match an equivalent record in <a href="https://ftp.ncbi.nlm.nih.gov/gene/DATA/mim2gene_medgen">NCBI mim2gene_medgen</a>. The comparison uses GeneMap phenotype records without additional comment flags. It does not verify inheritance or establish causality. Somatic associations may be absent from the Mendelian dataset. A dash means no match in this snapshot. Missing annotations or changed symbols can cause omissions. Confirm candidate genes in <a href="https://www.omim.org/">OMIM</a> before clinical use.</p>
+<p>OMIM gene links come from <a href="https://www.genenames.org/download/archive/">HGNC</a>. Condition links use Mendelian associations from <a href="https://hpo.jax.org/data/annotations">Human Phenotype Ontology</a> genes_to_disease and phenotype.hpoa. The OMIM view requires a gene MIM number. Inheritance applies to individual conditions. A dagger (†) indicates that the HGNC gene link or HPO association did not match an equivalent record in <a href="https://ftp.ncbi.nlm.nih.gov/gene/DATA/mim2gene_medgen">NCBI mim2gene_medgen</a>. The comparison uses GeneMap phenotype records without additional comment flags. It does not verify inheritance or establish causality. Explicit NCBI GeneMap somatic susceptibility records are included under Other. Coverage of somatic associations is limited. A dash means no match in this snapshot. Missing annotations or changed symbols can cause omissions. Confirm candidate genes in <a href="https://www.omim.org/">OMIM</a> before clinical use.</p>
 <p id=version>RefSeq snapshot via AutoPVS1 (release unspecified), HPO annotations 2 September 2026. Matched by symbol.</p></details></main>
-<script src="reference.js?v=3"></script>
+<script src="reference.js?v=4"></script>
 <script>
 const $=id=>document.getElementById(id),ui=Object.fromEntries([...document.querySelectorAll('[id]')].map(e=>[e.id,e]))
 const sizes={38:[248956422,242193529,198295559,190214555,181538259,170805979,159345973,145138636,138394717,133797422,135086622,133275309,114364328,107043718,101991189,90338345,83257441,80373285,58617616,64444167,46709983,50818468,156040895,57227415],19:[249250621,243199373,198022430,191154276,180915260,171115067,159138663,146364022,141213431,135534747,135006516,133851895,115169878,107349540,102531392,90354753,81195210,78077248,59128983,63025520,48129895,51304566,155270560,59373566]}
@@ -38,19 +38,20 @@ const boxes=[...ui.modes.querySelectorAll('input')]
 const labels=['All genes','Only OMIM genes']
 const reviews=new Set(exceptions),geneReviews=new Set(geneExceptions)
 let selected=[]
-const modeList=id=>inheritance[id]||['Unknown']
+const note=(g,id)=>recordNotes[g.s+':'+id]||''
+const modeList=(g,id)=>note(g,id).includes('somatic')?['Somatic susceptibility']:(inheritance[id]||['Unknown'])
 function category(name){
  if(name==='Unknown')return 'Unknown'
  if(/somatic/i.test(name))return 'Other'
  if(/x-linked/i.test(name))return 'XL'
- if(/autosomal recessive/i.test(name))return 'AR'
- if(/autosomal dominant/i.test(name))return 'AD'
+ if(/^autosomal recessive/i.test(name))return 'AR'
+ if(/^autosomal dominant/i.test(name))return 'AD'
  return 'Other'
 }
 function brief(name){
  return ({'Autosomal recessive inheritance':'AR','Autosomal dominant inheritance':'AD','X-linked inheritance':'XL','X-linked dominant inheritance':'XLD','X-linked recessive inheritance':'XLR'})[name]||name
 }
-const visibleConditions=g=>selected.length?g.ds.filter(id=>modeList(id).some(x=>selected.includes(category(x)))):g.ds
+const visibleConditions=g=>selected.length?g.ds.filter(id=>modeList(g,id).some(x=>selected.includes(category(x)))):g.ds
 ui.modes.onchange=()=>{selected=boxes.filter(b=>b.checked).map(b=>b.value);page=0;draw()}
 ui.any.onclick=()=>{boxes.forEach(b=>b.checked=false);ui.modes.onchange()}
 const flag=(set,s,id)=>set.has(s+':'+id)?'<sup title="No equivalent NCBI match. Review in OMIM.">†</sup>':''
@@ -77,7 +78,7 @@ function draw(){
  ui.save.disabled=ui.copy.disabled=!shown.length
  ui.copy.textContent='Copy genes'
  const link=i=>'<a target="_blank" rel="noreferrer" href="https://omim.org/entry/'+parseInt(i)+'">'+parseInt(i)+'</a>'
- ui.rows.innerHTML=shown.slice(page*50,page*50+50).map(g=>'<tr><td>'+g.s+'</td><td>'+g.loc.join('<br>')+'</td><td>'+[...g.reg].join(', ')+'</td><td>'+(g.ids.map(id=>link(id)+flag(geneReviews,g.s,id)).join(' ')||(mims?'—':'Unavailable'))+'</td><td>'+(visibleConditions(g).map(id=>'<div class=disease>'+escapeText(titleFor(id))+' '+link(id)+flag(reviews,g.s,id)+' '+modeList(id).map(m=>'<mark>'+escapeText(brief(m))+'</mark>').join('')+'</div>').join('')||'—')+'</td></tr>').join('')
+ ui.rows.innerHTML=shown.slice(page*50,page*50+50).map(g=>'<tr><td>'+g.s+'</td><td>'+g.loc.join('<br>')+'</td><td>'+[...g.reg].join(', ')+'</td><td>'+(g.ids.map(id=>link(id)+flag(geneReviews,g.s,id)).join(' ')||(mims?'—':'Unavailable'))+'</td><td>'+(visibleConditions(g).map(id=>'<div class=disease>'+escapeText(titleFor(id))+' '+link(id)+flag(reviews,g.s,id)+(note(g,id)&&!note(g,id).includes('somatic')?' <small>NCBI · '+escapeText(note(g,id))+'</small> ':' ')+modeList(g,id).map(m=>'<mark>'+escapeText(brief(m))+'</mark>').join('')+'</div>').join('')||'—')+'</td></tr>').join('')
  ui.page.textContent=shown.length?'Page '+(page+1)+' of '+Math.ceil(shown.length/50):'No matching genes'
  ui.prev.disabled=!page;ui.next.disabled=(page+1)*50>=shown.length
 }
@@ -135,7 +136,7 @@ const symbols=sep=>shown.map(g=>g.s).join(sep)
 ui.copy.onclick=async()=>{try{await navigator.clipboard.writeText(symbols(', '));ui.copy.textContent='Copied ✓'}catch{prompt('Copy gene symbols',symbols(', '))}}
 ui.save.onclick=()=>{
  const i=ui.format.selectedIndex,sep=i?'\t':',',ext=['csv','tsv','txt','txt'][i]
- const data=i>1?symbols(i===2?', ':'\n'):'\uFEFF'+[['Gene','Build','Gene spans (1-based)','Overlapping regions (1-based)','OMIM gene','OMIM condition IDs','Condition names and IDs','Inheritance by condition','NCBI review needed (MIM IDs)'],...shown.map(g=>[g.s,ui.build.selectedOptions[0].text,g.loc.join(' | '),[...g.reg].map(n=>ui.region.options[n].text).join(' | '),mims?g.ids.join(' | '):'Unavailable',visibleConditions(g).map(x=>parseInt(x)).join(' | '),visibleConditions(g).map(x=>titleFor(x)+' (OMIM '+parseInt(x)+')').join(' | '),visibleConditions(g).map(x=>x+' '+modeList(x).join(', ')).join(' | '),[...g.ids.filter(x=>geneReviews.has(g.s+':'+x)),...visibleConditions(g).filter(x=>reviews.has(g.s+':'+x))].join(' | ')])].map(r=>r.map(x=>'"'+x.replaceAll('"','""')+'"').join(sep)).join('\r\n')
+ const data=i>1?symbols(i===2?', ':'\n'):'\uFEFF'+[['Gene','Build','Gene spans (1-based)','Overlapping regions (1-based)','OMIM gene','OMIM condition IDs','Condition names and IDs','Inheritance by condition','NCBI comments','NCBI review needed (MIM IDs)'],...shown.map(g=>[g.s,ui.build.selectedOptions[0].text,g.loc.join(' | '),[...g.reg].map(n=>ui.region.options[n].text).join(' | '),mims?g.ids.join(' | '):'Unavailable',visibleConditions(g).map(x=>parseInt(x)).join(' | '),visibleConditions(g).map(x=>titleFor(x)+' (OMIM '+parseInt(x)+')').join(' | '),visibleConditions(g).map(x=>x+' '+modeList(g,x).join(', ')).join(' | '),visibleConditions(g).filter(x=>note(g,x)).map(x=>x+' '+note(g,x)).join(' | '),[...g.ids.filter(x=>geneReviews.has(g.s+':'+x)),...visibleConditions(g).filter(x=>reviews.has(g.s+':'+x))].join(' | ')])].map(r=>r.map(x=>'"'+x.replaceAll('"','""')+'"').join(sep)).join('\r\n')
  let a=document.createElement('a');a.download='AOH-hg'+ui.build.value+'-'+labels[filter].replaceAll(' ','-')+'.'+ext;a.href=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
 reset()

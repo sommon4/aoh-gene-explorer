@@ -45,9 +45,14 @@ byid={r['entrez_id']:r['symbol'] for r in csv.DictReader(open('genes.tsv'),delim
 get('https://ftp.ncbi.nlm.nih.gov/gene/DATA/mim2gene_medgen','ncbi.tsv')
 ng=set()
 nd=set()
+notes={}
+somatic=set()
 for l in open('ncbi.tsv'):
     n,g,t,src,c,comment=l.rstrip('\n').split('\t')[:6]
     if g not in byid: continue
+    if t=='phenotype' and 'GeneMap' in src and comment.strip() not in ('-',''):
+        notes[byid[g]+':'+n]=comment.strip()
+        if 'somatic' in comment: somatic.add((byid[g],n))
     if t=='gene': ng.add((byid[g],n))
     if t=='phenotype' and 'GeneMap' in src and comment.strip() in ('-',''): nd.add((byid[g],n))
 hg={(s,n) for s,nums in mim.items() for n in nums}
@@ -82,14 +87,15 @@ for l in open('associations'):
 if len(pairs)<5000 or len(modes)<5000 or len(nd)<4000: raise ValueError('Incomplete cross-reference data')
 print('HPO',version,'prior',len(prior),'now',len(pairs),'added',len(pairs-prior),'removed',len(prior-pairs))
 print('Modes',sorted({x for v in modes.values() for x in v}))
+lines.append(line('recordNotes',notes))
 data=collections.defaultdict(list)
-for s,n in sorted(pairs): data[s].append(n)
+for s,n in sorted(pairs|somatic): data[s].append(n)
 lines[0]=line('conditions',data)
-lines.append(line('conditionNames',{n:names[n] for s,n in pairs if n in names}))
+lines.append(line('conditionNames',{n:names[n] for s,n in pairs|somatic if n in names}))
 lines.append(line('inheritance',{n:sorted(v) for n,v in modes.items()}))
-lines.append(line('exceptions',[s+':'+n for s,n in sorted(pairs-nd)]))
+lines.append(line('exceptions',[s+':'+n for s,n in sorted((pairs|somatic)-nd)]))
 lines.append(line('geneExceptions',[s+':'+n for s,n in sorted(hg-ng)]))
-summary=f'{source} · HGNC and NCBI downloaded {datetime.date.today()} · HPO {version}. NCBI matched {len(hg&ng):,} of {len(hg):,} HGNC gene links and {len(pairs&nd):,} of {len(pairs):,} HPO gene–condition pairs. {len(pairs-prior):,} pairs added and {len(prior-pairs):,} removed since the original snapshot.'
+summary=f'{source} · HGNC and NCBI downloaded {datetime.date.today()} · HPO {version}. NCBI matched {len(hg&ng):,} of {len(hg):,} HGNC gene links and {len(pairs&nd):,} of {len(pairs):,} HPO gene–condition pairs. {len(pairs-prior):,} pairs added and {len(prior-pairs):,} removed since the original snapshot. {len(somatic)} somatic susceptibility links from NCBI.'
 print(summary)
 lines.append(line('snapshot',summary))
 Path('public/reference.js').write_text('\n'.join(lines))
