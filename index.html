@@ -266,7 +266,8 @@ if(!mims){
  ui.msg.textContent='';draw()
  }).catch(()=>ui.msg.textContent='HGNC gene IDs unavailable. Only the all-genes view is available.')
 }
-</script><script>\n;(()=>{
+</script><script>
+;(()=>{
 const e=id=>document.getElementById(id),esc=s=>escapeText(String(s)),upper=s=>s.toUpperCase()
 let pending,ready=false,results=[],filtered=[],list=[],pg=0,inputs=[],data
 const official=new Map(),alt=new Map(),ids=new Map(),ncbiSymbols=new Map()
