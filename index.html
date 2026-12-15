@@ -1,12 +1,12 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>AOH Gene Explorer</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:#152e44;font:15px/1.55 system-ui,sans-serif}header{background:#102e45;color:white}main,nav{width:min(1150px,92%);margin:auto}nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{height:68px;font-size:18px;font-weight:650}nav svg{width:34px}nav small{color:#a1dfd9;margin-left:auto;font-weight:500}h1{font-size:clamp(28px,4vw,38px);letter-spacing:-1.3px;margin:34px 0 0}p{margin:4px 0 20px;color:#52697d}section{background:white;padding:24px;border:1px solid #dbe4ec;border-radius:16px;margin:18px 0;box-shadow:0 4px 14px #10304a06}.entry{display:grid;grid-template-columns:2fr 1fr;gap:25px}button,input,select,textarea{border:1px solid #cbd8e1;border-radius:8px;font:inherit;padding:9px 13px;background:white;color:inherit;max-width:100%}button,summary,select{cursor:pointer}button{font-weight:600;font-size:14px}button:hover{background:#eff8f7;border-color:#13857d}button:disabled{opacity:.5;cursor:default}.primary,.primary:hover{background:#00776f;color:white;border-color:#00776f}.primary:hover{background:#00625c}textarea{background:#f8fafc;resize:vertical;width:100%;margin:9px 0 0;font:15px/1.7 ui-monospace,monospace;height:140px}label,summary{font-weight:650}small,details,#msg{font-size:13px;color:#52697d}.side>*{display:block;width:100%;margin-bottom:9px}.side button{margin:18px 0 0;padding:12px}.push{margin-left:auto}.plain{border:0;color:#00776f;padding:4px}h2{margin:0;font-size:21px}#filters{margin:18px 0}#filters button[aria-pressed=true]{background:#153850;color:white;border-color:#153850}#filters span{font-weight:400;margin-left:7px;opacity:.85}a{color:#006e74;text-underline-offset:3px}.scroll{overflow:auto;margin:17px 0}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}td,th{padding:13px 10px;border-bottom:1px solid #e1e9ee}th{background:#f3f7fa;font-size:12px;color:#486079}td:first-child{font-weight:700}td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}mark{background:#d7f5ed;color:#006559;padding:3px 6px;border-radius:5px;font-size:12px}#empty{text-align:center;padding:24px 0;color:#607689}details{margin:22px 0 50px}details p{max-width:850px;margin:12px 0}#err{color:#ab3025}input{min-width:0}#map{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:12px}.track{background:#e1e9f1;border-radius:6px;height:8px;position:relative}.track i{background:#008a80;border-radius:6px;position:absolute;height:100%;min-width:2px} @media(max-width:720px){.entry{grid-template-columns:1fr;gap:12px}section{padding:16px}nav small{display:none}.row{gap:8px}.push{margin-left:0}button,select{font-size:13px}}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:#152e44;font:15px/1.55 system-ui,sans-serif}header{background:#102e45;color:white}main,nav{width:min(1150px,92%);margin:auto}nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{height:68px;font-size:18px;font-weight:650}nav svg{width:34px}nav small{color:#a1dfd9;margin-left:auto;font-weight:500}h1{font-size:clamp(28px,4vw,38px);letter-spacing:-1.3px;margin:34px 0 0}p{margin:4px 0 20px;color:#52697d}section{background:white;padding:24px;border:1px solid #dbe4ec;border-radius:16px;margin:18px 0;box-shadow:0 4px 14px #10304a06}.entry{display:grid;grid-template-columns:2fr 1fr;gap:25px}button,input,select,textarea{border:1px solid #cbd8e1;border-radius:8px;font:inherit;padding:9px 13px;background:white;color:inherit;max-width:100%}button,summary,select{cursor:pointer}button{font-weight:600;font-size:14px}button:hover{background:#eff8f7;border-color:#13857d}button:disabled{opacity:.5;cursor:default}.primary,.primary:hover{background:#00776f;color:white;border-color:#00776f}.primary:hover{background:#00625c}textarea{background:#f8fafc;resize:vertical;width:100%;margin:9px 0 0;font:15px/1.7 ui-monospace,monospace;height:165px}label,summary{font-weight:650}small,details,#msg{font-size:13px;color:#52697d}.side>*{display:block;width:100%;margin-bottom:9px}.side button{margin:18px 0 0;padding:12px}.push{margin-left:auto}.plain{border:0;color:#00776f;padding:4px}h2{margin:0;font-size:21px}#filters{margin:18px 0}#filters button[aria-pressed=true]{background:#153850;color:white;border-color:#153850}#filters span{font-weight:400;margin-left:7px;opacity:.85}a{color:#006e74;text-underline-offset:3px}.scroll{overflow:auto;margin:17px 0}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}td,th{padding:13px 10px;border-bottom:1px solid #e1e9ee}th{background:#f3f7fa;font-size:12px;color:#486079}td:first-child{font-weight:700}td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}mark{background:#d7f5ed;color:#006559;padding:3px 6px;border-radius:5px;font-size:12px}#empty{text-align:center;padding:24px 0;color:#607689}details{margin:22px 0 50px}details p{max-width:850px;margin:12px 0}#err{color:#ab3025}input{min-width:0}#map{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:12px}.track{background:#e1e9f1;border-radius:6px;height:8px;position:relative}.track i{background:#008a80;border-radius:6px;position:absolute;height:100%;min-width:2px} @media(max-width:720px){.entry{grid-template-columns:1fr;gap:12px}section{padding:16px}nav small{display:none}.row{gap:8px}.push{margin-left:0}button,select{font-size:13px}}
 </style>
 <header><nav><svg viewBox="0 0 36 36" fill="none" stroke="#65ded0" stroke-width="4" stroke-linecap="round"><path d="M6 10v16M14 4v11m0 7v10M22 7v17m0 6v1M30 13v10"/></svg>AOH Gene Explorer<small>●　Coordinates stay in your browser</small></nav></header>
 <main><h1>Find genes in AOH regions</h1><p>Explore regions of absence of heterozygosity and identify genes linked to recessive conditions.</p>
 <section><div class="entry"><div><div class=row><label for=regions>Genomic regions</label><button class="plain push" id=example>Load example</button><button class=plain id=clear>Clear</button></div>
 <textarea id=regions spellcheck=false autocomplete=off placeholder="chr7:117,000,000-118,000,000&#10;chr12:102,500,000-103,500,000"></textarea>
-<small>One region per line. Paste chromosome, start and end from a spreadsheet or use chr:start-end.</small></div>
+<small>Paste a long report list like 7q31.2(117,000,000_118,000,000), including wrapped lines. Also accepts chr:start-end or three spreadsheet columns.</small></div>
 <div class=side><label for=build>Genome build</label><select id=build><option value=38>GRCh38 (hg38)</option><option value=19>GRCh37 (hg19)</option></select><label for=mode>Coordinates</label><select id=mode><option>1-based, inclusive</option><option>BED · 0-based, end exclusive</option></select><button class=primary id=run>Find genes　→</button></div></div><div id=err role=alert></div><div id=map></div></section>
 <section><div class=row><h2>Gene results</h2><select id=format aria-label="Export format" class=push><option>CSV table</option><option>TSV table</option><option>Comma-separated genes</option><option>One gene per line</option></select><button id=save disabled>↓ Export</button><button id=copy disabled>Copy genes</button></div>
 <div class=row id=filters></div><div id=msg role=status></div>
@@ -48,7 +48,19 @@ function reset(){active=false;genes=[];page=filter=0;ui.err.textContent=ui.map.t
 function run(){
  reset()
  const rs=[]
- for(const [i,line] of ui.regions.value.split(/[\n;]/).entries()){
+ let raw=ui.regions.value.trim(),warning=''
+ if(/[pq]\s*\d[\s\S]*\(/i.test(raw)){
+ if(ui.mode.selectedIndex){ui.err.textContent='Select 1-based coordinates for report notation.';return}
+ const parts=[]
+ const rest=raw.replace(/(?<![0-9a-z])(?:chr)?(2[0-2]|1\d|[1-9XY])\s*((?:[pq]\s*(?:ter|\d+(?:\.\d+)?)[\s–-]*){1,2})\(\s*([\d,\s]+?)\s*[_–—-]\s*([\d,\s]+?)\s*\)(?:\s*(?:x2\s*hmz|hmz|AOH|ROH))?/gi,(_,c,band,a,b)=>{
+ parts.push(c+':'+a.replace(/\s/g,'')+'-'+b.replace(/\s/g,''))
+ return '\n'
+ }).replace(/^[,;\s]+|[,;\s]+$/g,'')
+ if(!parts.length){ui.err.textContent='No complete intervals found. Include chromosome, both coordinates and closing parentheses.';return}
+ if(rest)warning='Partial input. Check skipped or incomplete text before using results — '+rest.slice(0,180)
+ raw=parts.join('\n')
+ }
+ for(const [i,line] of raw.split(/[\n;]/).entries()){
  if(!line.trim())continue
  let m=line.trim().match(/^(?:chr)?([1-9]|1\d|2[0-2]|X|Y)(?:\s*:\s*|\s+)(\d+|\d{1,3}(?:,\d{3})+)(?:\s*[-–—]\s*|\s+)(\d+|\d{1,3}(?:,\d{3})+)$/i)||line.trim().match(/^(?:chr)?([1-9]|1\d|2[0-2]|X|Y),\s*(\d+),\s*(\d+)$/i)
  if(!m){ui.err.textContent='Check region '+(i+1)+'. Use chr7:117000000-118000000 or three columns.';return}
@@ -57,8 +69,9 @@ function run(){
  rs.push({c,a,b,len,n:rs.length+1})
  }
  if(!rs.length){ui.err.textContent='Enter at least one region.';return}
+ ui.err.textContent=warning
  const grouped={},hits=new Map()
- ui.region.add(new Option('All regions',''))
+ ui.region.add(new Option('All regions ('+rs.length+')',''))
  for(let r of rs){
  ;(grouped[r.c]??=[]).push(r)
  let label=r.n+' · '+span(r.c,r.a,r.b)
