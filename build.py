@@ -99,3 +99,35 @@ summary=f'{source} · HGNC and NCBI downloaded {datetime.date.today()} · HPO {v
 print(summary)
 lines.append(line('snapshot',summary))
 Path('public/reference.js').write_text('\n'.join(lines))
+
+# Independent, on-demand index for Gene Alias Explorer.
+def split_names(value):
+    return [v for v in value.split('|') if v and v!='-']
+catalog={}
+for r in csv.DictReader(open('genes.tsv'),delimiter='\t'):
+    sym=r['symbol']
+    catalog[sym]=[r['entrez_id'],r['hgnc_id'],r['locus_group'],split_names(r['prev_symbol']),split_names(r['alias_symbol'])]
+get('https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Mammalia/Homo_sapiens.gene_info.gz','human.gz')
+with gzip.open('human.gz','rt') as stream:
+    for l in stream:
+        f=l.rstrip('\n').split('\t')
+        if f[0]!='9606': continue
+        gid,sym=f[1:3]
+        primary=byid.get(gid,sym)
+        if primary in catalog and catalog[primary][0] not in ('',gid): continue
+        entry=catalog.setdefault(primary,[gid,'',f[9],[],[]])
+        entry[0]=gid
+        entry[4]=sorted(set(entry[4]+split_names(f[4])+[sym])-{primary,*entry[3]})
+history={}
+try:
+    get('https://ftp.ncbi.nlm.nih.gov/gene/DATA/gene_history.gz','history.gz')
+    with gzip.open('history.gz','rt') as stream:
+        for l in stream:
+            if l.startswith('9606\t'):
+                _,new,old,symbol,_=l.rstrip('\n').split('\t')[:5]
+                history[old]=[new,symbol]
+except Exception as error:
+    print('History unavailable',error)
+    history={}
+print('Alias index',len(catalog),'genes,',len(history),'historical IDs')
+Path('public/aliases.js').write_text(line('geneCatalog',catalog)+'\n'+line('idHistory',history)+'\n'+line('aliasDate',str(datetime.date.today())))

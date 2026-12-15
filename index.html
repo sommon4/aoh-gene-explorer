@@ -2,9 +2,10 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:#152e44;font:15px/1.55 system-ui,sans-serif}header{background:#102e45;color:white}main,nav{width:min(1150px,92%);margin:auto}nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{height:68px;font-size:18px;font-weight:650}nav svg{width:34px}nav small{color:#a1dfd9;margin-left:auto;font-weight:500}h1{font-size:clamp(28px,4vw,38px);letter-spacing:-1.3px;margin:34px 0 0}p{margin:4px 0 20px;color:#52697d}section{background:white;padding:24px;border:1px solid #dbe4ec;border-radius:16px;margin:18px 0;box-shadow:0 4px 14px #10304a06}.entry{display:grid;grid-template-columns:2fr 1fr;gap:25px}button,input,select,textarea{border:1px solid #cbd8e1;border-radius:8px;font:inherit;padding:9px 13px;background:white;color:inherit;max-width:100%}button,summary,select{cursor:pointer}button{font-weight:600;font-size:14px}button:hover{background:#eff8f7;border-color:#13857d}button:disabled{opacity:.5;cursor:default}.primary,.primary:hover{background:#00776f;color:white;border-color:#00776f}.primary:hover{background:#00625c}textarea{background:#f8fafc;resize:vertical;width:100%;margin:9px 0 0;font:15px/1.7 ui-monospace,monospace;height:165px}label,summary{font-weight:650}small,details,#msg{font-size:13px;color:#52697d}.side>*{display:block;width:100%;margin-bottom:9px}.side button{margin:18px 0 0;padding:12px}.push{margin-left:auto}.plain{border:0;color:#00776f;padding:4px}h2{margin:0;font-size:21px}#filters{margin:18px 0}#filters button[aria-pressed=true]{background:#153850;color:white;border-color:#153850}#filters span{font-weight:400;margin-left:7px;opacity:.85}a{color:#006e74;text-underline-offset:3px}.scroll{overflow:auto;margin:17px 0}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}td,th{padding:13px 10px;border-bottom:1px solid #e1e9ee}th{background:#f3f7fa;font-size:12px;color:#486079}td:first-child{font-weight:700}td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}mark{background:#d7f5ed;color:#006559;padding:3px 6px;border-radius:5px;font-size:12px}#empty{text-align:center;padding:24px 0;color:#607689}details{margin:22px 0 50px}details p{max-width:850px;margin:12px 0}#err{color:#ab3025}input{min-width:0}#map{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:12px}.track{background:#e1e9f1;border-radius:6px;height:8px;position:relative}.track i{background:#008a80;border-radius:6px;position:absolute;height:100%;min-width:2px} @media(max-width:720px){.entry{grid-template-columns:1fr;gap:12px}section{padding:16px}nav small{display:none}.row{gap:8px}.push{margin-left:0}button,select{font-size:13px}}
 .disease{min-width:225px;line-height:1.45}.disease+.disease{border-top:1px solid #e2eaef;margin-top:7px;padding-top:7px}.disease a{white-space:nowrap;font-size:13px}#q{width:285px}td{vertical-align:top}#msg{margin-top:5px}#filters span{font-variant-numeric:tabular-nums;background:#edf3f7;padding:1px 7px;border-radius:6px}#filters small{display:block;margin-top:7px}
-:is(#filters,#modes){margin:16px 0 10px;border:1px solid #dbe4ec;border-radius:10px;padding:10px 12px}legend{font-weight:650;font-size:14px}:is(#filters,#modes) label{display:flex;align-items:center;font-size:13px;cursor:pointer;gap:6px}:is(#filters,#modes) input{accent-color:#00776f;width:17px;height:17px;margin:0}:is(#filters,#modes) label:has(:checked){color:#00776f}mark{display:inline-block;margin:2px}sup{color:#98400a}</style>
+:is(#filters,#modes,#aliasFilters){margin:16px 0 10px;border:1px solid #dbe4ec;border-radius:10px;padding:10px 12px}legend{font-weight:650;font-size:14px}:is(#filters,#modes,#aliasFilters) label{display:flex;align-items:center;font-size:13px;cursor:pointer;gap:6px}:is(#filters,#modes,#aliasFilters) input{accent-color:#00776f;width:17px;height:17px;margin:0}:is(#filters,#modes,#aliasFilters) label:has(:checked){color:#00776f}mark{display:inline-block;margin:2px}sup{color:#98400a}[hidden]{display:none!important}.tools{margin:24px 0 0;border-bottom:1px solid #d3dfe8;gap:0}.tools button{border:0;background:transparent;border-radius:0;border-bottom:3px solid transparent;color:#52697d}.tools button[aria-pressed=true]{border-color:#00776f;color:#00776f}#aliasRows td{white-space:normal;overflow-wrap:anywhere;min-width:105px}#aliasRows td:nth-child(5){min-width:190px}#aliasStats{font-weight:600;color:#00776f;font-size:14px;margin:12px 0 4px}fieldset{min-width:0}
+</style>
 <header><nav><svg viewBox="0 0 36 36" fill="none" stroke="#65ded0" stroke-width="4" stroke-linecap="round"><path d="M6 10v16M14 4v11m0 7v10M22 7v17m0 6v1M30 13v10"/></svg>AOH Gene Explorer<small>●　Coordinates stay in your browser</small></nav></header>
-<main><h1>Find genes in AOH regions</h1><p>Explore regions of absence of heterozygosity and identify genes linked to recessive conditions.</p>
+<main><div class="row tools"><button id=tabAoh aria-pressed=true>AOH regions</button><button id=tabAlias aria-pressed=false>Gene Alias Explorer</button></div><div id=aohView><h1>Find genes in AOH regions</h1><p>Explore regions of absence of heterozygosity and identify genes linked to recessive conditions.</p>
 <section><div class="entry"><div><div class=row><label for=regions>Genomic regions</label><button class="plain push" id=example>Load example</button><button class=plain id=clear>Clear</button></div>
 <textarea id=regions spellcheck=false autocomplete=off placeholder="chr7:117,000,000-118,000,000&#10;chr12:102,500,000-103,500,000"></textarea>
 <small>Paste a long report list like 7q31.2(117,000,000_118,000,000), including wrapped lines. Also accepts chr:start-end or three spreadsheet columns.</small></div>
@@ -13,7 +14,7 @@
 <div class=row><input type=file id=mapFile aria-label="Import GeneMap2" accept=".txt,.gz,.tsv"><button id=removeMap hidden>Remove GeneMap2</button></div>
 <p>GeneMap2 adds links to the bundled data and supplies names and inheritance for matching pairs. Missing inheritance falls back to HPO when available. GeneMap2 labels show the mapping key in parentheses. A question mark denotes a provisional association. Braces indicate susceptibility and brackets indicate a nondisease trait. Only mapped genes and conditions with MIM IDs are imported.</p></details>
 <div id=localStatus style="font-size:13px;color:#006e74;margin-top:8px" role=status>Using bundled HGNC, HPO and NCBI data.</div><div id=fileError role=alert style="color:#ab3025"></div><div id=map></div></section>
-<section><div class=row><h2>Gene results</h2><select id=format aria-label="Export format" class=push><option>CSV table</option><option>TSV table</option><option>Comma-separated genes</option><option>One gene per line</option></select><button id=save disabled>↓ Export</button><button id=copy disabled>Copy genes</button></div>
+<section><div class=row><h2>Gene results</h2><select id=format aria-label="Export format" class=push><option>CSV table</option><option>TSV table</option><option>Comma-separated genes</option><option>One gene per line</option></select><button id=save disabled>↓ Export</button><button id=copy disabled>Copy genes</button><button id=sendAlias disabled>Find aliases →</button></div>
 <fieldset id=filters><legend>OMIM status</legend><div class=row>
 <label><input type=checkbox id=withMim> OMIM genes <span id=yesCount>—</span></label>
 <label><input type=checkbox id=withoutMim> Non-OMIM genes <span id=noCount>—</span></label>
@@ -32,7 +33,48 @@
 <details><summary>Data sources, coverage and interpretation</summary>
 <p>Any overlap with a RefSeq transcript span on chromosomes 1–22, X or Y counts, including introns. Overlapping transcripts are merged by symbol. Each gene is counted once. Displayed spans are 1-based inclusive. The tracks show the input intervals relative to chromosome length.</p>
 <p>OMIM gene links come from <a href="https://www.genenames.org/download/archive/">HGNC</a>. Condition links use Mendelian associations from <a href="https://hpo.jax.org/data/annotations">Human Phenotype Ontology</a> genes_to_disease and phenotype.hpoa. The OMIM group requires a gene MIM number. A gene without one may still have a linked phenotype. Inheritance applies to individual conditions. A dagger (†) indicates that the HGNC gene link or HPO association did not match an equivalent record in <a href="https://ftp.ncbi.nlm.nih.gov/gene/DATA/mim2gene_medgen">NCBI mim2gene_medgen</a>. The comparison uses GeneMap phenotype records without additional comment flags. It does not verify inheritance or establish causality. Explicit NCBI GeneMap somatic susceptibility records are included under Other. Coverage of somatic associations is limited. A dash means no match in this snapshot. Missing annotations or changed symbols can cause omissions. Confirm candidate genes in <a href="https://www.omim.org/">OMIM</a> before clinical use.</p>
-<p id=version>RefSeq snapshot via AutoPVS1 (release unspecified), HPO annotations 2 September 2026. Matched by symbol.</p></details></main>
+<p id=version>RefSeq snapshot via AutoPVS1 (release unspecified), HPO annotations 2 September 2026. Matched by symbol.</p></details></div><div id="aliasView" hidden>
+<h1>Gene Alias Explorer</h1>
+<p>Match current and historical gene names, resolve LOC identifiers and build a gene list.</p>
+<section>
+<div class=row><label for=aliasInput>Gene symbols or IDs</label><button class="plain push" id=aliasExample>Load example</button><button class=plain id=aliasClear>Clear</button></div>
+<textarea id=aliasInput spellcheck=false autocomplete=off placeholder="PEDS1, FAM65C, LINC01272, LOC387521, HGNC:1884"></textarea>
+<div class=row><small>Separate with commas, spaces, tabs or new lines. Wrapped hyphenated symbols are joined.</small><button class="primary push" id=lookup>Find aliases →</button></div>
+<div id=aliasInfo role=status style="margin-top:12px;font-size:13px;color:#52697d"></div>
+</section>
+<section>
+<div class=row><h2>Gene matches</h2><button id=resetAlias class="plain push">Clear filters</button></div>
+<fieldset id=aliasFilters><legend>Filter matches</legend>
+<div class=row>
+<label><input type=checkbox value=aliases>Has aliases</label>
+<label><input type=checkbox value=previous>Has previous symbols</label>
+<label><input type=checkbox value=renamed>Renamed or merged</label>
+<label><input type=checkbox value=loc>LOC input</label>
+<label><input type=checkbox value=ambiguous>Ambiguous</label>
+<label><input type=checkbox value=unresolved>Unresolved</label>
+</div>
+<div class=row style="margin-top:12px">
+<label><input type=checkbox value=coding>Protein coding</label>
+<label><input type=checkbox value=noncoding>Non-coding RNA</label>
+<label><input type=checkbox value=omim>OMIM genes</label>
+<label><input type=checkbox value=noMim>Non-OMIM genes</label>
+</div></fieldset>
+<small>Match any option in the first row. Gene type and OMIM status narrow those matches.</small>
+<div class=row style="margin:20px 0 8px"><select id=aliasList aria-label="Gene list content">
+<option value=current>Current symbols</option><option value=expanded>Current + previous + aliases</option><option value=original>Original inputs</option><option value=table>Full mapping table</option></select>
+<select id=aliasFormat aria-label="Gene list format"></select>
+<button id=aliasDownload class=primary disabled>↓ Export</button><button id=aliasCopy disabled>Copy list</button>
+</div>
+<div id=aliasStats role=status></div>
+<small id=aliasAdvice></small>
+<div class=scroll><table><thead><tr><th>Input</th><th>Current symbol</th><th>Match</th><th>Previous symbols</th><th>Aliases</th><th>Gene type</th><th>OMIM</th></tr></thead><tbody id=aliasRows></tbody></table></div>
+<div class=row><button id=aliasBack disabled>Previous</button><small id=aliasPage></small><button id=aliasForward disabled>Next</button></div>
+</section>
+<details><summary>How symbols and aliases are matched</summary>
+<p>HGNC approved symbols take priority, followed by current NCBI symbols. Searches ignore case. Previous symbols come from HGNC. Aliases include HGNC aliases and NCBI synonyms. LOC numbers are checked against NCBI Gene IDs and available ID history. A LOC prefix does not establish that a gene has been renamed.</p>
+<p>When an alternative name matches several genes, each candidate appears in the table. Current and expanded lists omit ambiguous and unresolved inputs. Expanded names can be shared by different genes. Use the full mapping table to review them. Gene symbols and IDs stay in this browser.</p></details>
+</div>
+</main>
 <script src="reference.js?v=4"></script>
 <script>
 const $=id=>document.getElementById(id),ui=Object.fromEntries([...document.querySelectorAll('[id]')].map(e=>[e.id,e]))
@@ -147,7 +189,7 @@ function draw(){
  ui.statusHint.textContent='Non-OMIM means no gene MIM number in the loaded data. '+(all?'Both groups included.':statusName()+' only.')+(selected.length?' Inheritance filters exclude genes without matching conditions.':'')
  ui.results.hidden=!active;ui.empty.hidden=active
  ui.count.textContent=fmt(shown.length)+' genes'
- ui.save.disabled=ui.copy.disabled=!shown.length
+ ui.sendAlias.disabled=ui.save.disabled=ui.copy.disabled=!shown.length
  ui.copy.textContent='Copy genes'
  const link=i=>'<a target="_blank" rel="noreferrer" href="https://omim.org/entry/'+parseInt(i)+'">'+parseInt(i)+'</a>'
  ui.rows.innerHTML=shown.slice(page*50,page*50+50).map(g=>'<tr><td>'+g.s+'</td><td>'+g.loc.join('<br>')+'</td><td>'+[...g.reg].join(', ')+'</td><td>'+(g.ids.map(id=>link(id)+flag(geneReviews,g.s,id)).join(' ')||(mims?'—':'Unavailable'))+'</td><td>'+(visibleConditions(g).map(id=>'<div class=disease>'+escapeText(conditionTitle(g,id))+' '+link(id)+(localRecord(g,id)?' <mark>GeneMap2 ('+localRecord(g,id).key+')</mark> ':' ')+flag(reviews,g.s,id)+(note(g,id)&&!note(g,id).includes('somatic')?' <small>NCBI · '+escapeText(note(g,id))+'</small> ':' ')+modeList(g,id).map(m=>'<mark>'+escapeText(brief(m))+'</mark>').join('')+'</div>').join('')||'—')+'</td></tr>').join('')
@@ -224,4 +266,135 @@ if(!mims){
  ui.msg.textContent='';draw()
  }).catch(()=>ui.msg.textContent='HGNC gene IDs unavailable. Only the all-genes view is available.')
 }
+</script><script>\n;(()=>{
+const e=id=>document.getElementById(id),esc=s=>escapeText(String(s)),upper=s=>s.toUpperCase()
+let pending,ready=false,results=[],filtered=[],list=[],pg=0,inputs=[],data
+const official=new Map(),alt=new Map(),ids=new Map(),symbols=new Map()
+function add(map,k,s){
+ k=upper(k)
+ if(!map.has(k))map.set(k,[s])
+ else if(!map.get(k).includes(s))map.get(k).push(s)
+}
+function openTab(alias){
+ e('aliasView').hidden=!alias;e('aohView').hidden=alias
+ e('tabAoh').setAttribute('aria-pressed',!alias)
+ e('tabAlias').setAttribute('aria-pressed',alias)
+ if(alias&&ready&&inputs.length)searchAliases()
+}
+e('tabAoh').onclick=()=>openTab(false)
+e('tabAlias').onclick=()=>openTab(true)
+function load(){
+ if(pending)return pending
+ e('aliasInfo').textContent='Loading the human gene index…'
+ pending=new Promise((resolve,reject)=>{
+ const script=document.createElement('script')
+ script.src='aliases.js?v=1'
+ script.onerror=()=>reject(Error('Gene index unavailable. Check your connection and retry.'))
+ script.onload=()=>{
+ try{
+ data=geneCatalog
+ for(const s of Object.keys(data)){
+ const [id,h,type,prev,aliases]=data[s]
+ add(h?official:symbols,s,s)
+ if(h)ids.set(h,s)
+ if(id)ids.set(id,s)
+ for(const name of [...prev,...aliases])add(alt,name,s)
+ }
+ ready=true
+ e('aliasInfo').textContent='HGNC and NCBI Gene · '+aliasDate+' · '+fmt(Object.keys(data).length)+' symbols · '+(Object.keys(idHistory).length?'NCBI ID history included':'ID history unavailable')
+ resolve()
+ }catch(error){reject(error)}
+ }
+ document.head.append(script)
+ })
+ return pending
+}
+function lookupOne(input){
+ let k=upper(input),num=k.match(/^(?:LOC|GENEID:)?(\d+)$/)?.[1],reason='',targets
+ if(num||/^HGNC:\d+$/.test(k)){
+ let id=num||k,seen=new Set()
+ while(num&&!ids.has(id)&&Object.hasOwn(idHistory,id)&&!seen.has(id)){
+ seen.add(id);id=idHistory[id][0]
+ }
+ targets=ids.has(id)?[ids.get(id)]:[]
+ reason=id==='-'?'Discontinued':seen.size?'Merged ID':num?'Gene ID':'HGNC ID'
+ }else{
+ targets=official.get(k)||symbols.get(k)||alt.get(k)||[]
+ }
+ if(!targets.length)return [{input,s:'',why:reason==='Discontinued'?reason:'Unresolved',prev:[],aliases:[],mim:[],type:'',id:'',h:'',flags:['unresolved',...(/^LOC\d+$/.test(k)?['loc']:[])]}]
+ return targets.map(s=>{
+ const [id,h,type,prev,aliases]=data[s],mim=geneData(s).ids
+ const previous=prev.some(n=>upper(n)===k),amb=targets.length>1
+ let why=reason||(upper(s)===k?h?'Approved':'NCBI symbol':previous?'Previous symbol':'Alias')
+ const flags=[mim.length?'omim':'noMim']
+ if(aliases.length)flags.push('aliases')
+ if(prev.length)flags.push('previous')
+ if(previous||why==='Merged ID')flags.push('renamed')
+ if(/^LOC\d+$/.test(k))flags.push('loc')
+ if(amb){flags.push('ambiguous');why='Ambiguous · '+why}
+ if(/protein.coding/i.test(type))flags.push('coding')
+ if(/RNA/i.test(type))flags.push('noncoding')
+ return {input,s,id,h,why,prev,aliases,mim,type,flags,amb}
+ })
+}
+function unique(values){const seen=new Set();return values.filter(v=>v&&!seen.has(upper(v))&&seen.add(upper(v)))}
+function searchAliases(){
+ results=inputs.flatMap(lookupOne);pg=0;render()
+}
+async function find(){
+ const val=e('aliasInput').value
+ inputs=unique(val.replace(/-\s*[\r\n]+\s*/g,'-').split(/[,;\s]+/))
+ if(!inputs.length){e('aliasStats').textContent='Enter at least one gene symbol or ID.';return}
+ e('lookup').disabled=true
+ try{await load();searchAliases()}catch(error){pending=null;e('aliasInfo').textContent=error.message}
+ finally{e('lookup').disabled=false}
+}
+const checks=[...e('aliasFilters').querySelectorAll('input')]
+function render(){
+ const on=checks.filter(b=>b.checked).map(b=>b.value)
+ const groups=[checks.slice(0,6),checks.slice(6,8),checks.slice(8)].map(a=>a.map(b=>b.value).filter(v=>on.includes(v))).filter(a=>a.length)
+ filtered=results.filter(r=>groups.every(a=>a.some(v=>r.flags.includes(v))))
+ const mode=e('aliasList').value,ok=filtered.filter(r=>r.s&&!r.amb)
+ list=unique((mode==='original'?filtered:ok).flatMap(r=>mode==='original'?[r.input]:mode==='expanded'?[r.s,...r.prev,...r.aliases]:[r.s]))
+ const count=mode==='table'?filtered.length:list.length
+ e('aliasCopy').disabled=e('aliasDownload').disabled=!count
+ e('aliasCopy').textContent=mode==='table'?'Copy table':'Copy list'
+ const excluded=new Set(filtered.filter(r=>!r.s||r.amb).map(r=>r.input)).size
+ e('aliasStats').textContent=fmt(inputs.length)+' unique inputs · '+fmt(filtered.length)+' filtered rows · '+fmt(count)+(mode==='table'?' rows to export':' names to export')
+ e('aliasAdvice').textContent=(excluded&&['current','expanded'].includes(mode)?excluded+' unresolved or ambiguous inputs excluded. ':'')+(mode==='expanded'?'Aliases can refer to multiple genes. Review the mapping table before using this list.':'')
+ const link=(url,text)=>'<a target="_blank" rel="noreferrer" href="'+url+'">'+esc(text)+'</a>'
+ e('aliasRows').innerHTML=filtered.slice(pg*50,pg*50+50).map(r=>'<tr>'+[esc(r.input),r.h?link('https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/'+encodeURIComponent(r.h),r.s):r.id?link('https://www.ncbi.nlm.nih.gov/gene/'+encodeURIComponent(r.id),r.s):'',esc(r.why),esc(r.prev.join(', ')),esc(r.aliases.join(', ')),esc(r.type),r.mim.map(n=>link('https://omim.org/entry/'+Number(n),n)).join(' ')].map(x=>'<td>'+(x||'—')+'</td>').join('')+'</tr>').join('')
+ e('aliasBack').disabled=!pg;e('aliasForward').disabled=(pg+1)*50>=filtered.length
+ e('aliasPage').textContent=filtered.length?'Page '+(pg+1)+' of '+Math.ceil(filtered.length/50):inputs.length?'No matches for these filters':'Paste a list or load the example.'
+}
+function clearFilters(){checks.forEach(b=>b.checked=false);pg=0;render()}
+e('resetAlias').onclick=clearFilters
+e('aliasFilters').onchange=()=>{pg=0;render()}
+e('aliasBack').onclick=()=>{pg--;render()}
+e('aliasForward').onclick=()=>{pg++;render()}
+e('aliasList').onchange=()=>{
+ const table=e('aliasList').value==='table'
+ e('aliasFormat').replaceChildren(...(table?['CSV','TSV']:['Comma-separated TXT','One per line TXT','CSV','TSV']).map(x=>new Option(x,x)))
+ render()
+}
+function output(){
+ const format=e('aliasFormat').value
+ if(format.endsWith('TXT'))return list.join(format.startsWith('Comma')?', ':'\n')
+ const rows=e('aliasList').value==='table'?[['Input','Current symbol','Match','Previous symbols','Aliases','Gene type','HGNC ID','NCBI Gene ID','OMIM gene IDs'],...filtered.map(r=>[r.input,r.s,r.why,r.prev.join(' | '),r.aliases.join(' | '),r.type,r.h,r.id,r.mim.join(' | ')])]:[['Symbol'],...list.map(s=>[s])]
+ return rows.map(row=>row.map(x=>'"'+(/^[=+@-]/.test(x)?"'":'')+x.replaceAll('"','""')+'"').join(format==='CSV'?',':'\t')).join('\r\n')
+}
+e('aliasDownload').onclick=()=>{
+ const a=document.createElement('a'),ext=e('aliasFormat').value.slice(-3).toLowerCase()
+ a.download='genes-'+e('aliasList').value+'.'+ext
+ a.href=URL.createObjectURL(new Blob([ext==='txt'?'':'\uFEFF',output()],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+e('aliasCopy').onclick=async()=>{const text=output();try{await navigator.clipboard.writeText(text);e('aliasCopy').textContent='Copied ✓'}catch{prompt('Copy the output',text)}}
+e('aliasInput').oninput=()=>{inputs=[];results=[];pg=0;render()}
+function setInput(value){e('aliasInput').value=value;e('aliasInput').oninput();clearFilters();if(value)find()}
+e('aliasClear').onclick=()=>setInput('')
+e('aliasExample').onclick=()=>setInput('PEDS1, TMEM189, FAM65C, PELATON, LINC01272, LOC387521, HGNC:1884')
+e('lookup').onclick=find
+e('sendAlias').onclick=()=>{openTab(true);setInput(symbols(', '));e('tabAlias').scrollIntoView()}
+e('aliasList').onchange()
+})()
 </script></html>
