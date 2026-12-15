@@ -5,6 +5,7 @@
 :is(#filters,#modes,#aliasFilters,#aliasModes){margin:16px 0 10px;border:1px solid #dbe4ec;border-radius:10px;padding:10px 12px}legend{font-weight:650;font-size:14px}:is(#filters,#modes,#aliasFilters,#aliasModes) label{display:flex;align-items:center;font-size:13px;cursor:pointer;gap:6px}:is(#filters,#modes,#aliasFilters,#aliasModes) input{accent-color:#00776f;width:17px;height:17px;margin:0}:is(#filters,#modes,#aliasFilters,#aliasModes) label:has(:checked){color:#00776f}mark{display:inline-block;margin:2px}sup{color:#98400a}[hidden]{display:none!important}.tools{margin:24px 0 0;border-bottom:1px solid #d3dfe8;gap:0}.tools button{border:0;background:transparent;border-radius:0;border-bottom:3px solid transparent;color:#52697d}.tools button[aria-pressed=true]{border-color:#00776f;color:#00776f}#aliasRows td{white-space:normal;overflow-wrap:anywhere;min-width:105px}#aliasRows td:nth-child(5){min-width:190px}#aliasStats{font-weight:600;color:#00776f;font-size:14px;margin:12px 0 4px}fieldset{min-width:0}
 #aliasModes span{font-weight:500;color:#52697d}#aliasRows td:last-child{min-width:260px}#feature{flex:1;min-width:min(270px,100%)}#chips:not(:empty),#quick,#cmaTotal{margin-top:16px}#chips button{color:#006859;background:#dff7f2}#suggestions button{display:block;width:100%;text-align:left;border-radius:0}#cmaCounts tr:last-child{background:#e4f5f1;font-weight:650}#cmaCounts td:first-child{min-width:230px}#cmaTotal{color:#006859;font-weight:600}#cmaView input[type=checkbox]{accent-color:#00776f}#cmaView label{font-size:14px}#cmaRegion{max-width:min(100%,340px)}#report{height:115px}
 #locusSelect{max-width:min(100%,470px)}.mapTools{margin:15px 0;gap:7px}.mapTools button{padding:7px 11px}#mapBoard{overflow:auto;max-height:650px;border:1px solid #dae3ea;border-radius:10px}#mapBoard svg{display:block;width:100%;min-width:920px;height:auto}#mapBoard g:hover text,#mapBoard g:focus text{fill:#122b42;text-decoration:underline}#mapBoard g:hover rect,#mapBoard g:focus rect{stroke:#102e45;stroke-width:2}#mapInfo:not(:empty){background:#eff8f7;border-left:3px solid #00776f;padding:14px;margin:12px 0;font-size:14px}#mapInfo a{display:inline-block;margin:5px 13px 5px 0}#mapInfo button{margin:6px 0}#locusPanel small{display:block;margin-top:12px}
+.matchGroup{border:1px solid #dbe4ec;border-radius:10px;padding:10px 14px;margin:14px 0 8px}.matchGroup label{display:flex;align-items:center;gap:6px;cursor:pointer}.matchGroup input{width:17px;height:17px;margin:0}.matchGroup label:has(:checked){color:#00776f}.matchGroup span{background:#edf3f7;padding:1px 7px;border-radius:6px;font-weight:500}#cmaIntervals #cmaRegion{max-width:none;max-height:185px;overflow:auto}.matchGroup .row{gap:12px 22px}
 </style>
 <header><nav><svg viewBox="0 0 36 36" fill="none" stroke="#65ded0" stroke-width="4" stroke-linecap="round"><path d="M6 10v16M14 4v11m0 7v10M22 7v17m0 6v1M30 13v10"/></svg>AOH Gene Explorer<small>●　Coordinates stay in your browser</small></nav></header>
 <main><div class="row tools"><button id=tabAoh aria-pressed=true>AOH regions</button><button id=tabAlias aria-pressed=false>Gene Alias Explorer</button><button id=tabCma aria-pressed=false>CMA Gene Explorer</button></div><div id=aohView><h1>Find genes in AOH regions</h1><p>Explore regions of absence of heterozygosity and identify genes linked to recessive conditions.</p>
@@ -113,7 +114,14 @@
 <div id=suggestions></div><div class=row id=chips></div>
 <div class=row id=quick><small>Quick add</small></div><div class=row style="margin-top:14px"><label><input type=checkbox id=narrow checked> Include more specific HPO terms</label><button id=clearTerms class="plain push">Clear features</button></div>
 <small>Features filter linked conditions. A missing annotation does not rule out a clinical feature.</small></section>
-<section><div class=row><h2>Matching genes</h2><select class=push id=cmaRegion aria-label="CMA interval"><option value="">All intervals</option></select><select id=cmaStatus aria-label="Gene status"><option>All genes</option><option>OMIM genes</option><option>Non-OMIM genes</option><option>With OMIM condition</option></select></div>
+<section><div class=row><h2>Matching genes</h2><button class="plain push" id=resetMatches>Clear gene filters</button></div>
+<fieldset class=matchGroup id=cmaIntervals hidden><legend>Intervals</legend><div id=cmaRegion class=row></div></fieldset>
+<fieldset class=matchGroup id=cmaStatus><legend>OMIM status</legend><div class=row>
+<label><input type=checkbox id=cmaYes> OMIM genes <span id=yesCma></span></label>
+<label><input type=checkbox id=cmaNo> Non-OMIM genes <span id=noCma></span></label>
+<label><input type=checkbox id=cmaDisease> With OMIM condition <span id=linkedCma></span></label>
+</div></fieldset>
+<small>Leave intervals unchecked to include all. With OMIM condition narrows your selection to genes with a linked condition.</small>
 <div class=row style="margin-top:14px"><input id=cmaSearch type=search placeholder="Gene, MIM or condition" aria-label="Filter CMA results"><select id=cmaFormat class=push aria-label="CMA export format"><option>CSV table</option><option>TSV table</option><option>Comma-separated genes</option><option>One gene per line</option></select><button id=cmaExport disabled>↓ Export</button><button id=cmaCopy disabled>Copy genes</button></div>
 <div id=cmaTotal role=status></div><div class=scroll><table><thead><tr><th>Gene</th><th>Span and interval</th><th>OMIM gene</th><th>Condition and inheritance</th><th>Matching features</th></tr></thead><tbody id=cmaRows></tbody></table></div>
 <div class=row><button id=cmaPrev disabled>Previous</button><small id=cmaPage></small><button id=cmaNext disabled>Next</button></div></section>
@@ -613,7 +621,7 @@ function drawLocus(){
   art+=interactive(f,body,label+' · '+span(r.c,f.a,f.b));y+=36
  }
  y+=5
- const active=!!(chosen.length||u.cmaSearch.value.trim()||u.cmaStatus.selectedIndex)
+ const active=!!(chosen.length||u.cmaSearch.value.trim()||u.cmaYes.checked!==u.cmaNo.checked||u.cmaDisease.checked)
  const eligible=new Set(out.map(g=>g.s))
  const features=r.loci.filter(f=>visible(f)&&(!u.mapGenes.selectedIndex||(u.mapGenes.selectedIndex===1?f.g.ids.length:eligible.has(f.g.s))))
  const n=new Set(features.map(f=>f.g.s)).size
@@ -671,7 +679,7 @@ function selectFeature(ev){
 u.mapBoard.onclick=selectFeature
 u.mapBoard.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();selectFeature(ev)}}
 u.locusSelect.onchange=()=>{
- if(u.cmaRegion.value)u.cmaRegion.value=regionForMap().n
+
  pg=0;fitLocus(false);renderCma()
 }
 u.mapGenes.onchange=drawLocus
@@ -715,7 +723,7 @@ u.dosageExport.onclick=()=>{
 }
 function invalidate(){
  rs=[];hits=[];pg=0;resetLocus();regionOverlap();u.cmaError.textContent=''
- u.cmaRegion.replaceChildren(new Option('All intervals',''));renderCma()
+ u.cmaRegion.replaceChildren();u.cmaIntervals.hidden=true;renderCma()
 }
 function analyse(){
  invalidate()
@@ -727,7 +735,13 @@ function analyse(){
  }
  }
  const by=new Map()
- for(let r of rs)u.cmaRegion.add(new Option(r.title,r.n))
+ u.cmaIntervals.hidden=rs.length<2
+ for(const r of rs){
+ const label=document.createElement('label'),box=document.createElement('input')
+ box.type='checkbox';box.value=r.n
+ label.append(box,r.title+' '+r.cn)
+ u.cmaRegion.append(label)
+ }
  for(let [s,c,a,b] of build==='38'?hg38:hg19){
  const matches=rs.filter(r=>r.c===c&&(u.overlap.selectedIndex?r.a<=a&&b<=r.b:a<=r.b&&b>=r.a))
  if(!matches.length)continue
@@ -740,24 +754,31 @@ function analyse(){
 const cells=values=>'<tr>'+values.map(x=>'<td>'+x+'</td>').join('')+'</tr>'
 const buildName=()=>build==='38'?'GRCh38':'GRCh37'
 function renderCma(){
- const q=u.cmaSearch.value.trim().toLowerCase(),status=u.cmaStatus.selectedIndex
- const all=hits.filter(g=>{
- if(status===1&&!g.ids.length||status===2&&g.ids.length||status===3&&!g.ds.length)return false
+ const q=u.cmaSearch.value.trim().toLowerCase()
+ const selectedRegions=new Set([...u.cmaRegion.querySelectorAll('input:checked')].map(b=>Number(b.value)))
+ const inSelection=g=>!selectedRegions.size||[...g.reg].some(n=>selectedRegions.has(n))
+ const byStatus=g=>u.cmaYes.checked===u.cmaNo.checked||u.cmaYes.checked===Boolean(g.ids.length)
+ const withDisease=g=>!u.cmaDisease.checked||g.ds.length
+ const candidates=hits.filter(g=>{
  const geneHit=[g.s,...g.ids].some(x=>x.toLowerCase().includes(q))
  g.conditions=g.ds.map(id=>({id,features:evidence(id)})).filter(o=>o.features!==null&&(geneHit||o.id.includes(q)||conditionTitle(g,o.id).toLowerCase().includes(q)))
  return g.conditions.length||geneHit&&!chosen.length
  })
+ const pool=candidates.filter(inSelection)
+ const badge=fn=>rs.length?fmt(pool.filter(fn).length):'—'
+ u.yesCma.textContent=badge(g=>g.ids.length&&withDisease(g))
+ u.noCma.textContent=badge(g=>!g.ids.length&&withDisease(g))
+ u.linkedCma.textContent=badge(g=>g.ds.length&&byStatus(g))
+ const all=candidates.filter(g=>byStatus(g)&&withDisease(g))
  const count=r=>{
  const within=g=>!r||g.reg.has(r.n),v=hits.filter(within)
- return cells([r?esc(r.title):'Unique total',r?r.cn:'—',r?((r.b-r.a+1)/1e6).toLocaleString('en-US',{maximumFractionDigits:6})+' Mb':'—',fmt(v.length),fmt(v.filter(g=>g.ids.length).length),fmt(v.filter(g=>g.ds.length).length),fmt(all.filter(within).length)])
+ return cells([r?esc(r.title):'Unique total',r?r.cn:'—',r?((r.b-r.a+1)/1e6).toLocaleString('en-US',{maximumFractionDigits:6})+' Mb':'—',fmt(v.length),fmt(v.filter(g=>g.ids.length).length),fmt(v.filter(g=>g.ds.length).length),fmt(all.filter(g=>inSelection(g)&&within(g)&&(!r||!selectedRegions.size||selectedRegions.has(r.n))).length)])
  }
  u.cmaOverview.hidden=!rs.length
  u.cmaBuild.textContent=buildName()+' · '+u.overlap.value+(localMap?' · GeneMap2 loaded':'')
  u.cmaCounts.innerHTML=rs.map(count).join('')+count(null)
- out=all.filter(g=>!u.cmaRegion.value||g.reg.has(+u.cmaRegion.value))
- if(rs.length&&u.cmaRegion.value&&regionForMap().n!==+u.cmaRegion.value){
- u.locusSelect.value=+u.cmaRegion.value-1;fitLocus(false)
- }else drawLocus()
+ out=all.filter(inSelection)
+ drawLocus()
  const link=id=>'<a target="_blank" rel="noreferrer" href="https://omim.org/entry/'+Number(id)+'">'+Number(id)+'</a>'
  u.cmaRows.innerHTML=out.slice(pg*50,pg*50+50).map(g=>cells([esc(g.s),g.loc.join('<br>')+'<br><small>Interval '+[...g.reg].join(', ')+'</small>',g.ids.map(id=>link(id)+flag(geneReviews,g.s,id)).join(' ')||'—',g.conditions.map(({id})=>'<div class=disease>'+esc(conditionTitle(g,id))+' '+link(id)+flag(reviews,g.s,id)+' '+modeList(g,id).map(m=>'<mark>'+esc(brief(m))+'</mark>').join(' ')+'</div>').join('')||'—',g.conditions.filter(o=>o.features.length).map(o=>'<div class=disease>'+o.id+' · '+esc(o.features.join(', '))+'</div>').join('')||'—'])).join('')
  u.cmaTotal.textContent=rs.length?fmt(out.length)+' genes shown · '+fmt(out.filter(g=>g.ids.length).length)+' OMIM genes':'Enter a CMA result or load the example.'
@@ -769,12 +790,25 @@ function renderCma(){
 u.analyse.onclick=analyse
 u.report.oninput=u.assembly.onchange=invalidate
 u.overlap.onchange=()=>{if(rs.length)analyse()}
-u.cmaSearch.oninput=u.cmaRegion.onchange=u.cmaStatus.onchange=u.narrow.onchange=u.combine.onchange=()=>{pg=0;renderCma()}
+u.cmaRegion.onchange=ev=>{
+ const checked=u.cmaRegion.querySelector('input:checked')
+ if(checked){
+ u.locusSelect.value=Number((ev.target.checked?ev.target:checked).value)-1
+ fitLocus(false)
+ }
+ pg=0;renderCma()
+}
+u.resetMatches.onclick=()=>{
+ u.cmaSearch.value=''
+ for(const b of document.querySelectorAll('.matchGroup input'))b.checked=false
+ pg=0;renderCma()
+}
+u.cmaSearch.oninput=u.cmaStatus.onchange=u.narrow.onchange=u.combine.onchange=()=>{pg=0;renderCma()}
 u.cmaNext.onclick=()=>{pg++;renderCma()}
 u.cmaPrev.onclick=()=>{pg--;renderCma()}
 u.resetCma.onclick=()=>{
  u.report.value=u.cmaSearch.value=u.assembly.value=''
- u.overlap.selectedIndex=u.cmaStatus.selectedIndex=u.combine.selectedIndex=0;u.narrow.checked=true
+ u.cmaYes.checked=u.cmaNo.checked=u.cmaDisease.checked=false;u.overlap.selectedIndex=u.combine.selectedIndex=0;u.narrow.checked=true
  invalidate();u.clearTerms.onclick()
 }
 u.sampleCma.onclick=()=>{u.resetCma.onclick();u.report.value='arr[GRCh38] 16p11.2(29,600,000_30,200,000)x1, 22q11.21(18,900,000_21,500,000)x3';analyse()}
